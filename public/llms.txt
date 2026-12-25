@@ -1,0 +1,10 @@
+# Trolley
+
+> Android-first, self-hosted household shopping list web application built with Laravel 12, Vue 3, TypeScript, Inertia, Tailwind CSS v4, shadcn-vue, Wayfinder, SQLite WAL, and ECharts.
+
+## Docs
+
+- [README.md](/README.md): Features, Docker/Ubuntu server setup, `.env` reference, backups, and Android PWA install guide.
+- [AGENTS.md](/AGENTS.md): AI engineering guide, stack invariants, commands, and critical rules.
+- [docs/architecture.md](/docs/architecture.md): Request lifecycle, shared household SQLite WAL schema, and optimistic sync design.
+- [docs/deployment.md](/docs/deployment.md): Multi-arch GHCR Docker Compose deployment and Cloudflare Tunnel/Access setup.
