@@ -7,9 +7,14 @@ use App\Http\Controllers\ShopListController;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware(['auth'])->group(function () {
+    // Clean in-store shopping mode
     Route::get('/', [ShopListController::class, 'index'])->name('shop.index');
     Route::get('/shop/{shop}', [ShopListController::class, 'index'])->name('shop.show');
     Route::get('/shop/{shop}/poll', [ShopListController::class, 'poll'])->name('shop.poll');
+
+    // List Builder mode (create, add, edit, organize lists)
+    Route::get('/builder', [ShopListController::class, 'builder'])->name('builder.index');
+    Route::get('/builder/{shop}', [ShopListController::class, 'builder'])->name('builder.show');
 
     Route::post('/lists/{shoppingList}/items', [ShopListController::class, 'storeItem'])->name('lists.items.store');
     Route::post('/lists/{shoppingList}/complete', [ShopListController::class, 'completeList'])->name('lists.complete');

@@ -79,7 +79,7 @@ index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     index.form = indexForm
 /**
 * @see \App\Http\Controllers\HistoryController::exportMethod
- * @see app/Http/Controllers/HistoryController.php:102
+ * @see app/Http/Controllers/HistoryController.php:106
  * @route '/history/export'
  */
 export const exportMethod = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -94,7 +94,7 @@ exportMethod.definition = {
 
 /**
 * @see \App\Http\Controllers\HistoryController::exportMethod
- * @see app/Http/Controllers/HistoryController.php:102
+ * @see app/Http/Controllers/HistoryController.php:106
  * @route '/history/export'
  */
 exportMethod.url = (options?: RouteQueryOptions) => {
@@ -103,7 +103,7 @@ exportMethod.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\HistoryController::exportMethod
- * @see app/Http/Controllers/HistoryController.php:102
+ * @see app/Http/Controllers/HistoryController.php:106
  * @route '/history/export'
  */
 exportMethod.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -112,7 +112,7 @@ exportMethod.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 })
 /**
 * @see \App\Http\Controllers\HistoryController::exportMethod
- * @see app/Http/Controllers/HistoryController.php:102
+ * @see app/Http/Controllers/HistoryController.php:106
  * @route '/history/export'
  */
 exportMethod.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -122,7 +122,7 @@ exportMethod.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
     /**
 * @see \App\Http\Controllers\HistoryController::exportMethod
- * @see app/Http/Controllers/HistoryController.php:102
+ * @see app/Http/Controllers/HistoryController.php:106
  * @route '/history/export'
  */
     const exportMethodForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -132,7 +132,7 @@ exportMethod.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
             /**
 * @see \App\Http\Controllers\HistoryController::exportMethod
- * @see app/Http/Controllers/HistoryController.php:102
+ * @see app/Http/Controllers/HistoryController.php:106
  * @route '/history/export'
  */
         exportMethodForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -141,7 +141,7 @@ exportMethod.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
         })
             /**
 * @see \App\Http\Controllers\HistoryController::exportMethod
- * @see app/Http/Controllers/HistoryController.php:102
+ * @see app/Http/Controllers/HistoryController.php:106
  * @route '/history/export'
  */
         exportMethodForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -236,7 +236,7 @@ restock.post = (args: { shoppingList: number | { id: number } } | [shoppingList:
     restock.form = restockForm
 /**
 * @see \App\Http\Controllers\HistoryController::destroy
- * @see app/Http/Controllers/HistoryController.php:91
+ * @see app/Http/Controllers/HistoryController.php:95
  * @route '/history/{shoppingList}'
  */
 export const destroy = (args: { shoppingList: number | { id: number } } | [shoppingList: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
@@ -251,7 +251,7 @@ destroy.definition = {
 
 /**
 * @see \App\Http\Controllers\HistoryController::destroy
- * @see app/Http/Controllers/HistoryController.php:91
+ * @see app/Http/Controllers/HistoryController.php:95
  * @route '/history/{shoppingList}'
  */
 destroy.url = (args: { shoppingList: number | { id: number } } | [shoppingList: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
@@ -284,7 +284,7 @@ destroy.url = (args: { shoppingList: number | { id: number } } | [shoppingList: 
 
 /**
 * @see \App\Http\Controllers\HistoryController::destroy
- * @see app/Http/Controllers/HistoryController.php:91
+ * @see app/Http/Controllers/HistoryController.php:95
  * @route '/history/{shoppingList}'
  */
 destroy.delete = (args: { shoppingList: number | { id: number } } | [shoppingList: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
@@ -294,7 +294,7 @@ destroy.delete = (args: { shoppingList: number | { id: number } } | [shoppingLis
 
     /**
 * @see \App\Http\Controllers\HistoryController::destroy
- * @see app/Http/Controllers/HistoryController.php:91
+ * @see app/Http/Controllers/HistoryController.php:95
  * @route '/history/{shoppingList}'
  */
     const destroyForm = (args: { shoppingList: number | { id: number } } | [shoppingList: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -309,7 +309,7 @@ destroy.delete = (args: { shoppingList: number | { id: number } } | [shoppingLis
 
             /**
 * @see \App\Http\Controllers\HistoryController::destroy
- * @see app/Http/Controllers/HistoryController.php:91
+ * @see app/Http/Controllers/HistoryController.php:95
  * @route '/history/{shoppingList}'
  */
         destroyForm.delete = (args: { shoppingList: number | { id: number } } | [shoppingList: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({

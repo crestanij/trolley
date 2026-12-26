@@ -18,7 +18,7 @@ import { destroy as destroyCategoryRoute, store as storeCategoryRoute } from '@r
 import { destroy as destroyShopRoute, index as shopsIndexRoute, store as storeShopRoute, update as updateShopRoute } from '@routes/shops/index';
 import { Head, Link, router, useForm } from '@inertiajs/vue3';
 import { Archive, ChevronRight, ListFilter, Pencil, Plus, RotateCcw, Trash2, X } from '@lucide/vue';
-import { ref } from 'vue';
+import { computed, ref } from 'vue';
 
 interface Props {
     shops: ShopSummary[];
@@ -112,13 +112,13 @@ function openAisles(shop: ShopSummary) {
     aisleForm.reset();
 }
 
-function currentAislesShop(): ShopSummary | null {
+const currentAislesShop = computed<ShopSummary | null>(() => {
     if (!managingAislesShop.value) return null;
     return props.shops.find((s) => s.id === managingAislesShop.value?.id) ?? managingAislesShop.value;
-}
+});
 
 function addAisle() {
-    const shop = currentAislesShop();
+    const shop = currentAislesShop.value;
     if (!shop || !aisleForm.name.trim()) return;
     aisleForm.post(storeCategoryRoute.url(shop.id), {
         preserveScroll: true,
@@ -264,7 +264,7 @@ function removeAisle(categoryId: number) {
 
                     <div class="space-y-1.5">
                         <Label>Icon</Label>
-                        <div class="grid grid-cols-6 gap-2">
+                        <div class="grid grid-cols-4 gap-2 sm:grid-cols-6">
                             <button
                                 v-for="iconName in validIcons"
                                 :key="iconName"
@@ -342,31 +342,38 @@ function removeAisle(categoryId: number) {
         <Dialog :open="managingAislesShop !== null" @update:open="(v) => !v && (managingAislesShop = null)">
             <DialogContent class="sm:max-w-md">
                 <DialogHeader>
-                    <DialogTitle>Aisles — {{ currentAislesShop()?.name }}</DialogTitle>
+                    <DialogTitle>Aisles — {{ currentAislesShop?.name }}</DialogTitle>
                     <DialogDescription>
                         Customize the sections used to group items on this shop's list.
                     </DialogDescription>
                 </DialogHeader>
 
                 <div class="space-y-4">
-                    <form class="flex gap-2" @submit.prevent="addAisle">
-                        <Input
-                            v-model="aisleForm.name"
-                            placeholder="Add aisle (e.g. Deli, Garden)"
-                            class="h-11 flex-1"
-                        />
-                        <Button type="submit" :disabled="aisleForm.processing || !aisleForm.name.trim()" class="min-h-11">
-                            Add
-                        </Button>
+                    <form class="space-y-1.5" @submit.prevent="addAisle">
+                        <div class="flex gap-2">
+                            <Input
+                                v-model="aisleForm.name"
+                                placeholder="Add aisle (e.g. Deli, Garden)"
+                                class="h-11 flex-1"
+                            />
+                            <Button
+                                type="submit"
+                                :disabled="aisleForm.processing"
+                                class="min-h-11 !bg-emerald-600 !text-white hover:!bg-emerald-700"
+                            >
+                                Add
+                            </Button>
+                        </div>
+                        <p v-if="aisleForm.errors.name" class="text-xs text-destructive">{{ aisleForm.errors.name }}</p>
                     </form>
 
-                    <div v-if="(currentAislesShop()?.categories?.length ?? 0) === 0" class="rounded-xl border border-dashed border-border p-4 text-center text-xs text-muted-foreground">
+                    <div v-if="(currentAislesShop?.categories?.length ?? 0) === 0" class="rounded-xl border border-dashed border-border p-4 text-center text-xs text-muted-foreground">
                         No aisles configured yet. Add one above to group items by section.
                     </div>
 
                     <div v-else class="flex flex-wrap gap-2">
                         <span
-                            v-for="cat in currentAislesShop()?.categories"
+                            v-for="cat in currentAislesShop?.categories"
                             :key="cat.id"
                             class="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-border bg-secondary px-3 py-1 text-xs font-medium"
                         >

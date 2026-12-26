@@ -1,7 +1,7 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition, type RouteFormDefinition, applyUrlDefaults } from './../../../wayfinder'
 /**
 * @see \App\Http\Controllers\ShopListController::store
- * @see app/Http/Controllers/ShopListController.php:88
+ * @see app/Http/Controllers/ShopListController.php:78
  * @route '/lists/{shoppingList}/items'
  */
 export const store = (args: { shoppingList: number | { id: number } } | [shoppingList: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -16,7 +16,7 @@ store.definition = {
 
 /**
 * @see \App\Http\Controllers\ShopListController::store
- * @see app/Http/Controllers/ShopListController.php:88
+ * @see app/Http/Controllers/ShopListController.php:78
  * @route '/lists/{shoppingList}/items'
  */
 store.url = (args: { shoppingList: number | { id: number } } | [shoppingList: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
@@ -49,7 +49,7 @@ store.url = (args: { shoppingList: number | { id: number } } | [shoppingList: nu
 
 /**
 * @see \App\Http\Controllers\ShopListController::store
- * @see app/Http/Controllers/ShopListController.php:88
+ * @see app/Http/Controllers/ShopListController.php:78
  * @route '/lists/{shoppingList}/items'
  */
 store.post = (args: { shoppingList: number | { id: number } } | [shoppingList: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -59,7 +59,7 @@ store.post = (args: { shoppingList: number | { id: number } } | [shoppingList: n
 
     /**
 * @see \App\Http\Controllers\ShopListController::store
- * @see app/Http/Controllers/ShopListController.php:88
+ * @see app/Http/Controllers/ShopListController.php:78
  * @route '/lists/{shoppingList}/items'
  */
     const storeForm = (args: { shoppingList: number | { id: number } } | [shoppingList: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -69,7 +69,7 @@ store.post = (args: { shoppingList: number | { id: number } } | [shoppingList: n
 
             /**
 * @see \App\Http\Controllers\ShopListController::store
- * @see app/Http/Controllers/ShopListController.php:88
+ * @see app/Http/Controllers/ShopListController.php:78
  * @route '/lists/{shoppingList}/items'
  */
         storeForm.post = (args: { shoppingList: number | { id: number } } | [shoppingList: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({

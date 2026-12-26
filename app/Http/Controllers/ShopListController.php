@@ -16,45 +16,31 @@ class ShopListController extends Controller
 {
     public function __construct(private readonly TrolleyService $trolley) {}
 
+    /**
+     * Clean, distraction-free in-store Shopping mode.
+     */
     public function index(Request $request, ?Shop $shop = null): Response
     {
-        $this->trolley->ensureStarterShop($request->user());
-
-        $shops = Shop::query()
-            ->where('is_archived', false)
-            ->orderBy('sort_order')
-            ->orderBy('id')
-            ->with(['activeList' => fn ($q) => $q->withCount([
-                'items as remaining_count' => fn ($iq) => $iq->where('is_checked', false),
-                'items as checked_count' => fn ($iq) => $iq->where('is_checked', true),
-            ])])
-            ->get();
-
-        $selectedShop = $shop && ! $shop->is_archived
-            ? $shop
-            : $shops->firstOrFail();
-
-        $payload = $this->trolley->serializeActiveListPayload($selectedShop);
+        [$shops, $selectedShop] = $this->resolveShopsAndSelection($request, $shop);
 
         return Inertia::render('Shop', [
-            'shops' => $shops->map(fn (Shop $s): array => [
-                'id' => $s->id,
-                'name' => $s->name,
-                'slug' => $s->slug,
-                'icon' => $s->icon,
-                'color' => $s->color,
-                'use_aisles' => (bool) $s->use_aisles,
-                'remaining_count' => (int) ($s->activeList?->remaining_count ?? 0),
-                'checked_count' => (int) ($s->activeList?->checked_count ?? 0),
-            ])->values(),
-            'activeShop' => [
-                'id' => $selectedShop->id,
-                'name' => $selectedShop->name,
-                'slug' => $selectedShop->slug,
-                'icon' => $selectedShop->icon,
-                'color' => $selectedShop->color,
-                'use_aisles' => (bool) $selectedShop->use_aisles,
-            ],
+            'shops' => $this->serializeShopTabs($shops),
+            'activeShop' => $this->serializeShopMeta($selectedShop),
+            'activeList' => $this->trolley->serializeActiveListOnly($selectedShop),
+        ]);
+    }
+
+    /**
+     * Full List Builder mode (add, edit, organize, frequent staples).
+     */
+    public function builder(Request $request, ?Shop $shop = null): Response
+    {
+        [$shops, $selectedShop] = $this->resolveShopsAndSelection($request, $shop);
+        $payload = $this->trolley->serializeActiveListPayload($selectedShop);
+
+        return Inertia::render('ListBuilder', [
+            'shops' => $this->serializeShopTabs($shops),
+            'activeShop' => $this->serializeShopMeta($selectedShop),
             'activeList' => $payload['list'],
             'categories' => $payload['categories'],
             'catalog' => $payload['catalog'],
@@ -63,7 +49,11 @@ class ShopListController extends Controller
 
     public function poll(Shop $shop): JsonResponse
     {
-        $payload = $this->trolley->serializeActiveListPayload($shop);
+        if ($shop->is_archived) {
+            return response()->json(['message' => 'Shop is archived.'], 404);
+        }
+
+        $activeList = $this->trolley->serializeActiveListOnly($shop);
 
         $shopCounts = Shop::query()
             ->where('is_archived', false)
@@ -80,14 +70,18 @@ class ShopListController extends Controller
             ]);
 
         return response()->json([
-            'activeList' => $payload['list'],
+            'activeList' => $activeList,
             'shopCounts' => $shopCounts,
         ]);
     }
 
-    public function storeItem(Request $request, ShoppingList $shoppingList): RedirectResponse
+    public function storeItem(Request $request, ShoppingList $shoppingList): RedirectResponse|JsonResponse
     {
         if ($shoppingList->status !== ShoppingList::STATUS_ACTIVE) {
+            if ($request->expectsJson() && ! $request->header('X-Inertia')) {
+                return response()->json(['message' => 'Cannot add items to a completed list.'], 422);
+            }
+
             return back()->withErrors(['name' => 'Cannot add items to a completed list.']);
         }
 
@@ -98,7 +92,7 @@ class ShopListController extends Controller
             'shop_category_id' => ['nullable', 'integer'],
         ]);
 
-        $this->trolley->addItem(
+        $item = $this->trolley->addItem(
             list: $shoppingList,
             user: $request->user(),
             name: $validated['name'],
@@ -107,11 +101,26 @@ class ShopListController extends Controller
             categoryId: isset($validated['shop_category_id']) ? (int) $validated['shop_category_id'] : null,
         );
 
+        if ($request->expectsJson() && ! $request->header('X-Inertia')) {
+            return response()->json([
+                'item' => $this->trolley->serializeItem($item),
+                'updated_at' => $shoppingList->fresh()?->updated_at?->toIso8601String(),
+            ], 201);
+        }
+
         return back();
     }
 
     public function toggleItem(Request $request, ShoppingListItem $item): RedirectResponse|JsonResponse
     {
+        if ($item->shoppingList?->status !== ShoppingList::STATUS_ACTIVE) {
+            if ($request->expectsJson() && ! $request->header('X-Inertia')) {
+                return response()->json(['message' => 'Cannot modify items on a completed list.'], 422);
+            }
+
+            return back()->withErrors(['item' => 'Cannot modify items on a completed list.']);
+        }
+
         $validated = $request->validate([
             'is_checked' => ['sometimes', 'boolean'],
         ]);
@@ -128,6 +137,7 @@ class ShopListController extends Controller
                 'is_checked' => (bool) $updated->is_checked,
                 'checked_at' => $updated->checked_at?->toIso8601String(),
                 'checked_by_name' => $updated->checkedBy?->name,
+                'updated_at' => $updated->shoppingList?->updated_at?->toIso8601String(),
             ]);
         }
 
@@ -136,6 +146,10 @@ class ShopListController extends Controller
 
     public function updateItem(Request $request, ShoppingListItem $item): RedirectResponse
     {
+        if ($item->shoppingList?->status !== ShoppingList::STATUS_ACTIVE) {
+            return back()->withErrors(['item' => 'Cannot edit items on a completed list.']);
+        }
+
         $validated = $request->validate([
             'name' => ['required', 'string', 'max:150'],
             'quantity' => ['nullable', 'string', 'max:40'],
@@ -151,16 +165,27 @@ class ShopListController extends Controller
             }
         }
 
+        $cleanName = trim($validated['name']);
+        $cleanQty = isset($validated['quantity']) && trim((string) $validated['quantity']) !== ''
+            ? trim((string) $validated['quantity'])
+            : null;
+        $cleanNote = isset($validated['note']) && trim((string) $validated['note']) !== ''
+            ? trim((string) $validated['note'])
+            : null;
+
         $item->update([
-            'name' => trim($validated['name']),
-            'quantity' => isset($validated['quantity']) && trim((string) $validated['quantity']) !== ''
-                ? trim((string) $validated['quantity'])
-                : null,
-            'note' => isset($validated['note']) && trim((string) $validated['note']) !== ''
-                ? trim((string) $validated['note'])
-                : null,
+            'name' => $cleanName,
+            'quantity' => $cleanQty,
+            'note' => $cleanNote,
             'shop_category_id' => $categoryId,
         ]);
+
+        $this->trolley->syncCatalogFromEdit(
+            shopId: $item->shoppingList->shop_id,
+            name: $cleanName,
+            categoryId: $categoryId,
+            quantity: $cleanQty,
+        );
 
         $item->shoppingList()->touch();
 
@@ -169,6 +194,10 @@ class ShopListController extends Controller
 
     public function destroyItem(ShoppingListItem $item): RedirectResponse
     {
+        if ($item->shoppingList?->status !== ShoppingList::STATUS_ACTIVE) {
+            return back()->withErrors(['item' => 'Cannot delete items from a completed list.']);
+        }
+
         $list = $item->shoppingList;
         $item->delete();
         $list?->touch();
@@ -188,19 +217,79 @@ class ShopListController extends Controller
         ]);
 
         $carryOver = (bool) ($validated['carry_over_unchecked'] ?? true);
-        $uncheckedCount = $shoppingList->items()->where('is_checked', false)->count();
 
-        $this->trolley->completeList(
+        $result = $this->trolley->completeList(
             list: $shoppingList,
             user: $request->user(),
             carryOverUnchecked: $carryOver,
             notes: $validated['notes'] ?? null,
         );
 
-        $message = $carryOver && $uncheckedCount > 0
-            ? "Shop completed! Fresh list started with {$uncheckedCount} carried-over item(s)."
+        if (! $result['completed']) {
+            return to_route('shop.show', $shoppingList->shop_id);
+        }
+
+        $message = $carryOver && $result['carried_over'] > 0
+            ? "Shop completed! Fresh list started with {$result['carried_over']} carried-over item(s)."
             : 'Shop completed! Fresh list is ready.';
 
         return to_route('shop.show', $shoppingList->shop_id)->with('status', $message);
+    }
+
+    /**
+     * @return array{0: \Illuminate\Database\Eloquent\Collection<int, Shop>, 1: Shop}
+     */
+    private function resolveShopsAndSelection(Request $request, ?Shop $shop): array
+    {
+        $this->trolley->ensureStarterShop($request->user());
+
+        $shops = Shop::query()
+            ->where('is_archived', false)
+            ->orderBy('sort_order')
+            ->orderBy('id')
+            ->with(['activeList' => fn ($q) => $q->withCount([
+                'items as remaining_count' => fn ($iq) => $iq->where('is_checked', false),
+                'items as checked_count' => fn ($iq) => $iq->where('is_checked', true),
+            ])])
+            ->get();
+
+        $selectedShop = $shop && ! $shop->is_archived
+            ? $shop
+            : $shops->firstOrFail();
+
+        return [$shops, $selectedShop];
+    }
+
+    /**
+     * @param  \Illuminate\Database\Eloquent\Collection<int, Shop>  $shops
+     * @return list<array<string, mixed>>
+     */
+    private function serializeShopTabs($shops): array
+    {
+        return $shops->map(fn (Shop $s): array => [
+            'id' => $s->id,
+            'name' => $s->name,
+            'slug' => $s->slug,
+            'icon' => $s->icon,
+            'color' => $s->color,
+            'use_aisles' => (bool) $s->use_aisles,
+            'remaining_count' => (int) ($s->activeList?->remaining_count ?? 0),
+            'checked_count' => (int) ($s->activeList?->checked_count ?? 0),
+        ])->values()->all();
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    private function serializeShopMeta(Shop $shop): array
+    {
+        return [
+            'id' => $shop->id,
+            'name' => $shop->name,
+            'slug' => $shop->slug,
+            'icon' => $shop->icon,
+            'color' => $shop->color,
+            'use_aisles' => (bool) $shop->use_aisles,
+        ];
     }
 }

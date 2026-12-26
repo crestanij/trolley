@@ -99,14 +99,23 @@ class ShopController extends Controller
             ? (bool) $validated['use_aisles']
             : $shop->use_aisles;
 
+        $isArchived = array_key_exists('is_archived', $validated)
+            ? (bool) $validated['is_archived']
+            : $shop->is_archived;
+
+        if ($isArchived && ! $shop->is_archived) {
+            $activeCount = Shop::query()->where('is_archived', false)->count();
+            if ($activeCount <= 1) {
+                return back()->withErrors(['shop' => 'You must keep at least one active shop.']);
+            }
+        }
+
         $shop->update([
             'name' => trim($validated['name']),
             'icon' => $validated['icon'],
             'color' => $validated['color'],
             'use_aisles' => $useAisles,
-            'is_archived' => array_key_exists('is_archived', $validated)
-                ? (bool) $validated['is_archived']
-                : $shop->is_archived,
+            'is_archived' => $isArchived,
         ]);
 
         if ($useAisles && $shop->categories()->doesntExist()) {
@@ -136,6 +145,8 @@ class ShopController extends Controller
 
     public function storeCategory(Request $request, Shop $shop): RedirectResponse
     {
+        $request->merge(['name' => trim((string) $request->input('name', ''))]);
+
         $validated = $request->validate([
             'name' => [
                 'required',

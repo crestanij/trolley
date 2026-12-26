@@ -18,7 +18,7 @@ withDefaults(
 
 <template>
     <header
-        class="sticky top-0 z-30 flex h-13 shrink-0 items-center justify-between gap-2 border-b border-sidebar-border/70 bg-background/90 px-3 backdrop-blur-md transition-[width,height] ease-linear group-has-[[data-collapsible=icon]]/sidebar-wrapper:h-12 md:h-14 md:px-5"
+        class="sticky top-0 z-30 flex h-13 shrink-0 items-center justify-between gap-2 border-b border-sidebar-border/70 bg-background px-3 transition-[width,height] ease-linear group-has-[[data-collapsible=icon]]/sidebar-wrapper:h-12 md:h-14 md:px-5"
     >
         <div class="flex min-w-0 items-center gap-2">
             <SidebarTrigger class="-ml-1 size-9" />

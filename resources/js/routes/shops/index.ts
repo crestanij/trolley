@@ -224,7 +224,7 @@ update.patch = (args: { shop: number | { id: number } } | [shop: number | { id: 
     update.form = updateForm
 /**
 * @see \App\Http\Controllers\ShopController::destroy
- * @see app/Http/Controllers/ShopController.php:124
+ * @see app/Http/Controllers/ShopController.php:133
  * @route '/shops/{shop}'
  */
 export const destroy = (args: { shop: number | { id: number } } | [shop: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
@@ -239,7 +239,7 @@ destroy.definition = {
 
 /**
 * @see \App\Http\Controllers\ShopController::destroy
- * @see app/Http/Controllers/ShopController.php:124
+ * @see app/Http/Controllers/ShopController.php:133
  * @route '/shops/{shop}'
  */
 destroy.url = (args: { shop: number | { id: number } } | [shop: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
@@ -272,7 +272,7 @@ destroy.url = (args: { shop: number | { id: number } } | [shop: number | { id: n
 
 /**
 * @see \App\Http\Controllers\ShopController::destroy
- * @see app/Http/Controllers/ShopController.php:124
+ * @see app/Http/Controllers/ShopController.php:133
  * @route '/shops/{shop}'
  */
 destroy.delete = (args: { shop: number | { id: number } } | [shop: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
@@ -282,7 +282,7 @@ destroy.delete = (args: { shop: number | { id: number } } | [shop: number | { id
 
     /**
 * @see \App\Http\Controllers\ShopController::destroy
- * @see app/Http/Controllers/ShopController.php:124
+ * @see app/Http/Controllers/ShopController.php:133
  * @route '/shops/{shop}'
  */
     const destroyForm = (args: { shop: number | { id: number } } | [shop: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -297,7 +297,7 @@ destroy.delete = (args: { shop: number | { id: number } } | [shop: number | { id
 
             /**
 * @see \App\Http\Controllers\ShopController::destroy
- * @see app/Http/Controllers/ShopController.php:124
+ * @see app/Http/Controllers/ShopController.php:133
  * @route '/shops/{shop}'
  */
         destroyForm.delete = (args: { shop: number | { id: number } } | [shop: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({

@@ -146,4 +146,37 @@ class TrolleyTest extends TestCase
         $this->actingAs($user)->get('/insights')->assertOk();
         $this->actingAs($user)->get('/history/export')->assertOk();
     }
+
+    public function test_builder_route_json_add_item_and_completed_list_immutability(): void
+    {
+        $user = User::factory()->create(['is_admin' => true]);
+
+        // Both Shop (/) and List Builder (/builder) render their dedicated components
+        $this->actingAs($user)->get('/')->assertOk()->assertInertia(fn ($page) => $page->component('Shop'));
+        $this->actingAs($user)->get('/builder')->assertOk()->assertInertia(fn ($page) => $page->component('ListBuilder'));
+
+        $groceries = Shop::where('name', 'Groceries')->firstOrFail();
+        $list = $groceries->activeList()->firstOrFail();
+
+        // Fast JSON add item endpoint returns 201 with serialized item
+        $addResponse = $this->actingAs($user)->postJson("/lists/{$list->id}/items", [
+            'name' => 'Sourdough Bread',
+            'quantity' => '1 loaf',
+        ]);
+        $addResponse->assertCreated()->assertJsonPath('item.name', 'Sourdough Bread');
+        $itemId = $addResponse->json('item.id');
+
+        // Cannot archive the last active shop
+        $this->actingAs($user)->patch("/shops/{$groceries->id}", [
+            'name' => 'Groceries',
+            'icon' => 'shopping-cart',
+            'color' => 'emerald',
+            'use_aisles' => true,
+            'is_archived' => true,
+        ])->assertSessionHasErrors('shop');
+
+        // Complete list, then verify completed items cannot be toggled
+        $this->actingAs($user)->post("/lists/{$list->id}/complete", ['carry_over_unchecked' => false])->assertRedirect();
+        $this->actingAs($user)->patchJson("/items/{$itemId}/toggle", ['is_checked' => true])->assertStatus(422);
+    }
 }

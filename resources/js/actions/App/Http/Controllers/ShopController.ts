@@ -223,7 +223,7 @@ update.patch = (args: { shop: number | { id: number } } | [shop: number | { id: 
     update.form = updateForm
 /**
 * @see \App\Http\Controllers\ShopController::destroy
- * @see app/Http/Controllers/ShopController.php:124
+ * @see app/Http/Controllers/ShopController.php:133
  * @route '/shops/{shop}'
  */
 export const destroy = (args: { shop: number | { id: number } } | [shop: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
@@ -238,7 +238,7 @@ destroy.definition = {
 
 /**
 * @see \App\Http\Controllers\ShopController::destroy
- * @see app/Http/Controllers/ShopController.php:124
+ * @see app/Http/Controllers/ShopController.php:133
  * @route '/shops/{shop}'
  */
 destroy.url = (args: { shop: number | { id: number } } | [shop: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
@@ -271,7 +271,7 @@ destroy.url = (args: { shop: number | { id: number } } | [shop: number | { id: n
 
 /**
 * @see \App\Http\Controllers\ShopController::destroy
- * @see app/Http/Controllers/ShopController.php:124
+ * @see app/Http/Controllers/ShopController.php:133
  * @route '/shops/{shop}'
  */
 destroy.delete = (args: { shop: number | { id: number } } | [shop: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
@@ -281,7 +281,7 @@ destroy.delete = (args: { shop: number | { id: number } } | [shop: number | { id
 
     /**
 * @see \App\Http\Controllers\ShopController::destroy
- * @see app/Http/Controllers/ShopController.php:124
+ * @see app/Http/Controllers/ShopController.php:133
  * @route '/shops/{shop}'
  */
     const destroyForm = (args: { shop: number | { id: number } } | [shop: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -296,7 +296,7 @@ destroy.delete = (args: { shop: number | { id: number } } | [shop: number | { id
 
             /**
 * @see \App\Http\Controllers\ShopController::destroy
- * @see app/Http/Controllers/ShopController.php:124
+ * @see app/Http/Controllers/ShopController.php:133
  * @route '/shops/{shop}'
  */
         destroyForm.delete = (args: { shop: number | { id: number } } | [shop: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -312,7 +312,7 @@ destroy.delete = (args: { shop: number | { id: number } } | [shop: number | { id
     destroy.form = destroyForm
 /**
 * @see \App\Http\Controllers\ShopController::storeCategory
- * @see app/Http/Controllers/ShopController.php:137
+ * @see app/Http/Controllers/ShopController.php:146
  * @route '/shops/{shop}/categories'
  */
 export const storeCategory = (args: { shop: number | { id: number } } | [shop: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -327,7 +327,7 @@ storeCategory.definition = {
 
 /**
 * @see \App\Http\Controllers\ShopController::storeCategory
- * @see app/Http/Controllers/ShopController.php:137
+ * @see app/Http/Controllers/ShopController.php:146
  * @route '/shops/{shop}/categories'
  */
 storeCategory.url = (args: { shop: number | { id: number } } | [shop: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
@@ -360,7 +360,7 @@ storeCategory.url = (args: { shop: number | { id: number } } | [shop: number | {
 
 /**
 * @see \App\Http\Controllers\ShopController::storeCategory
- * @see app/Http/Controllers/ShopController.php:137
+ * @see app/Http/Controllers/ShopController.php:146
  * @route '/shops/{shop}/categories'
  */
 storeCategory.post = (args: { shop: number | { id: number } } | [shop: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -370,7 +370,7 @@ storeCategory.post = (args: { shop: number | { id: number } } | [shop: number | 
 
     /**
 * @see \App\Http\Controllers\ShopController::storeCategory
- * @see app/Http/Controllers/ShopController.php:137
+ * @see app/Http/Controllers/ShopController.php:146
  * @route '/shops/{shop}/categories'
  */
     const storeCategoryForm = (args: { shop: number | { id: number } } | [shop: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -380,7 +380,7 @@ storeCategory.post = (args: { shop: number | { id: number } } | [shop: number | 
 
             /**
 * @see \App\Http\Controllers\ShopController::storeCategory
- * @see app/Http/Controllers/ShopController.php:137
+ * @see app/Http/Controllers/ShopController.php:146
  * @route '/shops/{shop}/categories'
  */
         storeCategoryForm.post = (args: { shop: number | { id: number } } | [shop: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -391,7 +391,7 @@ storeCategory.post = (args: { shop: number | { id: number } } | [shop: number | 
     storeCategory.form = storeCategoryForm
 /**
 * @see \App\Http\Controllers\ShopController::destroyCategory
- * @see app/Http/Controllers/ShopController.php:162
+ * @see app/Http/Controllers/ShopController.php:173
  * @route '/shop-categories/{category}'
  */
 export const destroyCategory = (args: { category: number | { id: number } } | [category: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
@@ -406,7 +406,7 @@ destroyCategory.definition = {
 
 /**
 * @see \App\Http\Controllers\ShopController::destroyCategory
- * @see app/Http/Controllers/ShopController.php:162
+ * @see app/Http/Controllers/ShopController.php:173
  * @route '/shop-categories/{category}'
  */
 destroyCategory.url = (args: { category: number | { id: number } } | [category: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
@@ -439,7 +439,7 @@ destroyCategory.url = (args: { category: number | { id: number } } | [category: 
 
 /**
 * @see \App\Http\Controllers\ShopController::destroyCategory
- * @see app/Http/Controllers/ShopController.php:162
+ * @see app/Http/Controllers/ShopController.php:173
  * @route '/shop-categories/{category}'
  */
 destroyCategory.delete = (args: { category: number | { id: number } } | [category: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
@@ -449,7 +449,7 @@ destroyCategory.delete = (args: { category: number | { id: number } } | [categor
 
     /**
 * @see \App\Http\Controllers\ShopController::destroyCategory
- * @see app/Http/Controllers/ShopController.php:162
+ * @see app/Http/Controllers/ShopController.php:173
  * @route '/shop-categories/{category}'
  */
     const destroyCategoryForm = (args: { category: number | { id: number } } | [category: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -464,7 +464,7 @@ destroyCategory.delete = (args: { category: number | { id: number } } | [categor
 
             /**
 * @see \App\Http\Controllers\ShopController::destroyCategory
- * @see app/Http/Controllers/ShopController.php:162
+ * @see app/Http/Controllers/ShopController.php:173
  * @route '/shop-categories/{category}'
  */
         destroyCategoryForm.delete = (args: { category: number | { id: number } } | [category: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({

@@ -2,7 +2,7 @@ import { queryParams, type RouteQueryOptions, type RouteDefinition, type RouteFo
 import items from './items'
 /**
 * @see \App\Http\Controllers\ShopListController::complete
- * @see app/Http/Controllers/ShopListController.php:179
+ * @see app/Http/Controllers/ShopListController.php:208
  * @route '/lists/{shoppingList}/complete'
  */
 export const complete = (args: { shoppingList: number | { id: number } } | [shoppingList: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -17,7 +17,7 @@ complete.definition = {
 
 /**
 * @see \App\Http\Controllers\ShopListController::complete
- * @see app/Http/Controllers/ShopListController.php:179
+ * @see app/Http/Controllers/ShopListController.php:208
  * @route '/lists/{shoppingList}/complete'
  */
 complete.url = (args: { shoppingList: number | { id: number } } | [shoppingList: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
@@ -50,7 +50,7 @@ complete.url = (args: { shoppingList: number | { id: number } } | [shoppingList:
 
 /**
 * @see \App\Http\Controllers\ShopListController::complete
- * @see app/Http/Controllers/ShopListController.php:179
+ * @see app/Http/Controllers/ShopListController.php:208
  * @route '/lists/{shoppingList}/complete'
  */
 complete.post = (args: { shoppingList: number | { id: number } } | [shoppingList: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -60,7 +60,7 @@ complete.post = (args: { shoppingList: number | { id: number } } | [shoppingList
 
     /**
 * @see \App\Http\Controllers\ShopListController::complete
- * @see app/Http/Controllers/ShopListController.php:179
+ * @see app/Http/Controllers/ShopListController.php:208
  * @route '/lists/{shoppingList}/complete'
  */
     const completeForm = (args: { shoppingList: number | { id: number } } | [shoppingList: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -70,7 +70,7 @@ complete.post = (args: { shoppingList: number | { id: number } } | [shoppingList
 
             /**
 * @see \App\Http\Controllers\ShopListController::complete
- * @see app/Http/Controllers/ShopListController.php:179
+ * @see app/Http/Controllers/ShopListController.php:208
  * @route '/lists/{shoppingList}/complete'
  */
         completeForm.post = (args: { shoppingList: number | { id: number } } | [shoppingList: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({

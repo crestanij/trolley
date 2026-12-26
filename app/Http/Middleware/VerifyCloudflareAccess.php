@@ -128,14 +128,18 @@ class VerifyCloudflareAccess
             return null;
         }
 
-        $matchedKey = null;
-        foreach ($jwks['keys'] as $jwk) {
-            if (($jwk['kty'] ?? '') !== 'RSA') {
-                continue;
-            }
-            if ($kid === null || ($jwk['kid'] ?? null) === $kid) {
-                $matchedKey = $jwk;
-                break;
+        $matchedKey = $this->findMatchingKey($jwks, $kid);
+
+        // If Cloudflare rotated keys and cached JWKS lacks this kid, refresh once
+        if ($matchedKey === null && $kid !== null) {
+            Cache::forget('cf_access_jwks');
+            $jwks = Cache::remember('cf_access_jwks', 3600, function () use ($teamDomain) {
+                $response = Http::timeout(5)->get("{$teamDomain}/cdn-cgi/access/certs");
+
+                return $response->successful() ? $response->json() : null;
+            });
+            if (is_array($jwks)) {
+                $matchedKey = $this->findMatchingKey($jwks, $kid);
             }
         }
 
@@ -171,6 +175,28 @@ class VerifyCloudflareAccess
         }
 
         return $claims;
+    }
+
+    /**
+     * @param  array<string, mixed>  $jwks
+     * @return array<string, mixed>|null
+     */
+    private function findMatchingKey(array $jwks, mixed $kid): ?array
+    {
+        if (empty($jwks['keys']) || ! is_array($jwks['keys'])) {
+            return null;
+        }
+
+        foreach ($jwks['keys'] as $jwk) {
+            if (($jwk['kty'] ?? '') !== 'RSA') {
+                continue;
+            }
+            if ($kid === null || ($jwk['kid'] ?? null) === $kid) {
+                return $jwk;
+            }
+        }
+
+        return null;
     }
 
     private function jwkToPem(string $nB64, string $eB64): ?string

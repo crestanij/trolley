@@ -71,7 +71,7 @@ function deleteList(listId: number) {
             </div>
 
             <!-- Shop Filter Pills -->
-            <div class="-mx-3 flex items-center gap-2 overflow-x-auto px-3 pb-1 md:mx-0 md:px-0">
+            <div class="-mx-3 flex items-center gap-2 overflow-x-auto px-3 pb-1 no-scrollbar md:mx-0 md:px-0">
                 <Link
                     :href="historyIndexRoute.url()"
                     class="flex min-h-10 shrink-0 items-center rounded-full border px-3.5 text-xs font-medium transition-colors"

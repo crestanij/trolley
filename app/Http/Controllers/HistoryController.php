@@ -70,6 +70,10 @@ class HistoryController extends Controller
 
     public function restock(Request $request, ShoppingList $shoppingList): RedirectResponse
     {
+        if ($shoppingList->status !== ShoppingList::STATUS_COMPLETED || $shoppingList->shop?->is_archived) {
+            return back()->withErrors(['list' => 'Cannot restock from this list.']);
+        }
+
         $validated = $request->validate([
             'item_ids' => ['nullable', 'array'],
             'item_ids.*' => ['integer'],

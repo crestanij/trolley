@@ -14,12 +14,13 @@ import {
 } from '@/components/ui/sidebar';
 import type { NavItem, SharedData } from '@/types';
 import { index as adminIndex } from '@routes/admin/index';
+import { index as builderIndex } from '@routes/builder/index';
 import { index as historyIndex } from '@routes/history/index';
 import { index as insightsIndex } from '@routes/insights/index';
 import { index as shopIndex } from '@routes/shop/index';
 import { index as shopsIndex } from '@routes/shops/index';
 import { Link, usePage } from '@inertiajs/vue3';
-import { BarChart3, History, ShieldCheck, ShoppingCart, Store } from '@lucide/vue';
+import { BarChart3, ClipboardList, History, ShieldCheck, ShoppingCart, Store } from '@lucide/vue';
 import { computed } from 'vue';
 
 const page = usePage<SharedData>();
@@ -37,6 +38,11 @@ const mainNavItems = computed<NavItem[]>(() => {
             title: 'Shop',
             href: shopIndex.url(),
             icon: ShoppingCart,
+        },
+        {
+            title: 'List Builder',
+            href: builderIndex.url(),
+            icon: ClipboardList,
         },
         {
             title: 'Shops',

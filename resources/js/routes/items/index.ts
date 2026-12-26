@@ -1,7 +1,7 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition, type RouteFormDefinition, applyUrlDefaults } from './../../wayfinder'
 /**
 * @see \App\Http\Controllers\ShopListController::toggle
- * @see app/Http/Controllers/ShopListController.php:113
+ * @see app/Http/Controllers/ShopListController.php:114
  * @route '/items/{item}/toggle'
  */
 export const toggle = (args: { item: number | { id: number } } | [item: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'patch'> => ({
@@ -16,7 +16,7 @@ toggle.definition = {
 
 /**
 * @see \App\Http\Controllers\ShopListController::toggle
- * @see app/Http/Controllers/ShopListController.php:113
+ * @see app/Http/Controllers/ShopListController.php:114
  * @route '/items/{item}/toggle'
  */
 toggle.url = (args: { item: number | { id: number } } | [item: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
@@ -49,7 +49,7 @@ toggle.url = (args: { item: number | { id: number } } | [item: number | { id: nu
 
 /**
 * @see \App\Http\Controllers\ShopListController::toggle
- * @see app/Http/Controllers/ShopListController.php:113
+ * @see app/Http/Controllers/ShopListController.php:114
  * @route '/items/{item}/toggle'
  */
 toggle.patch = (args: { item: number | { id: number } } | [item: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'patch'> => ({
@@ -59,7 +59,7 @@ toggle.patch = (args: { item: number | { id: number } } | [item: number | { id: 
 
     /**
 * @see \App\Http\Controllers\ShopListController::toggle
- * @see app/Http/Controllers/ShopListController.php:113
+ * @see app/Http/Controllers/ShopListController.php:114
  * @route '/items/{item}/toggle'
  */
     const toggleForm = (args: { item: number | { id: number } } | [item: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -74,7 +74,7 @@ toggle.patch = (args: { item: number | { id: number } } | [item: number | { id: 
 
             /**
 * @see \App\Http\Controllers\ShopListController::toggle
- * @see app/Http/Controllers/ShopListController.php:113
+ * @see app/Http/Controllers/ShopListController.php:114
  * @route '/items/{item}/toggle'
  */
         toggleForm.patch = (args: { item: number | { id: number } } | [item: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -90,7 +90,7 @@ toggle.patch = (args: { item: number | { id: number } } | [item: number | { id: 
     toggle.form = toggleForm
 /**
 * @see \App\Http\Controllers\ShopListController::update
- * @see app/Http/Controllers/ShopListController.php:137
+ * @see app/Http/Controllers/ShopListController.php:147
  * @route '/items/{item}'
  */
 export const update = (args: { item: number | { id: number } } | [item: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'patch'> => ({
@@ -105,7 +105,7 @@ update.definition = {
 
 /**
 * @see \App\Http\Controllers\ShopListController::update
- * @see app/Http/Controllers/ShopListController.php:137
+ * @see app/Http/Controllers/ShopListController.php:147
  * @route '/items/{item}'
  */
 update.url = (args: { item: number | { id: number } } | [item: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
@@ -138,7 +138,7 @@ update.url = (args: { item: number | { id: number } } | [item: number | { id: nu
 
 /**
 * @see \App\Http\Controllers\ShopListController::update
- * @see app/Http/Controllers/ShopListController.php:137
+ * @see app/Http/Controllers/ShopListController.php:147
  * @route '/items/{item}'
  */
 update.patch = (args: { item: number | { id: number } } | [item: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'patch'> => ({
@@ -148,7 +148,7 @@ update.patch = (args: { item: number | { id: number } } | [item: number | { id: 
 
     /**
 * @see \App\Http\Controllers\ShopListController::update
- * @see app/Http/Controllers/ShopListController.php:137
+ * @see app/Http/Controllers/ShopListController.php:147
  * @route '/items/{item}'
  */
     const updateForm = (args: { item: number | { id: number } } | [item: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -163,7 +163,7 @@ update.patch = (args: { item: number | { id: number } } | [item: number | { id: 
 
             /**
 * @see \App\Http\Controllers\ShopListController::update
- * @see app/Http/Controllers/ShopListController.php:137
+ * @see app/Http/Controllers/ShopListController.php:147
  * @route '/items/{item}'
  */
         updateForm.patch = (args: { item: number | { id: number } } | [item: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -179,7 +179,7 @@ update.patch = (args: { item: number | { id: number } } | [item: number | { id: 
     update.form = updateForm
 /**
 * @see \App\Http\Controllers\ShopListController::destroy
- * @see app/Http/Controllers/ShopListController.php:170
+ * @see app/Http/Controllers/ShopListController.php:195
  * @route '/items/{item}'
  */
 export const destroy = (args: { item: number | { id: number } } | [item: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
@@ -194,7 +194,7 @@ destroy.definition = {
 
 /**
 * @see \App\Http\Controllers\ShopListController::destroy
- * @see app/Http/Controllers/ShopListController.php:170
+ * @see app/Http/Controllers/ShopListController.php:195
  * @route '/items/{item}'
  */
 destroy.url = (args: { item: number | { id: number } } | [item: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
@@ -227,7 +227,7 @@ destroy.url = (args: { item: number | { id: number } } | [item: number | { id: n
 
 /**
 * @see \App\Http\Controllers\ShopListController::destroy
- * @see app/Http/Controllers/ShopListController.php:170
+ * @see app/Http/Controllers/ShopListController.php:195
  * @route '/items/{item}'
  */
 destroy.delete = (args: { item: number | { id: number } } | [item: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
@@ -237,7 +237,7 @@ destroy.delete = (args: { item: number | { id: number } } | [item: number | { id
 
     /**
 * @see \App\Http\Controllers\ShopListController::destroy
- * @see app/Http/Controllers/ShopListController.php:170
+ * @see app/Http/Controllers/ShopListController.php:195
  * @route '/items/{item}'
  */
     const destroyForm = (args: { item: number | { id: number } } | [item: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -252,7 +252,7 @@ destroy.delete = (args: { item: number | { id: number } } | [item: number | { id
 
             /**
 * @see \App\Http\Controllers\ShopListController::destroy
- * @see app/Http/Controllers/ShopListController.php:170
+ * @see app/Http/Controllers/ShopListController.php:195
  * @route '/items/{item}'
  */
         destroyForm.delete = (args: { item: number | { id: number } } | [item: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({

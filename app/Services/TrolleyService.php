@@ -9,6 +9,7 @@ use App\Models\ShoppingList;
 use App\Models\ShoppingListItem;
 use App\Models\User;
 use Carbon\CarbonImmutable;
+use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 
@@ -118,7 +119,6 @@ class TrolleyService
                 }
             }
 
-            // Look up remembered catalog entry for auto-aisle / frequency tracking
             $catalog = ShopItemCatalog::query()
                 ->where('shop_id', $list->shop_id)
                 ->where('normalized_name', $normalized)
@@ -140,33 +140,93 @@ class TrolleyService
                 'sort_order' => $nextSort,
             ]);
 
-            if ($catalog !== null) {
-                $catalog->name = $trimmedName;
-                if ($validCategoryId !== null) {
-                    $catalog->default_category_id = $validCategoryId;
-                }
-                if ($cleanQty !== null) {
-                    $catalog->default_quantity = $cleanQty;
-                }
-                $catalog->times_added = $catalog->times_added + 1;
-                $catalog->last_added_at = now();
-                $catalog->save();
-            } else {
-                ShopItemCatalog::create([
-                    'shop_id' => $list->shop_id,
-                    'name' => $trimmedName,
-                    'normalized_name' => $normalized,
-                    'default_category_id' => $validCategoryId,
-                    'default_quantity' => $cleanQty,
-                    'times_added' => 1,
-                    'last_added_at' => now(),
-                ]);
-            }
+            $this->upsertCatalogEntry(
+                shopId: $list->shop_id,
+                name: $trimmedName,
+                normalized: $normalized,
+                categoryId: $validCategoryId,
+                quantity: $cleanQty,
+                incrementCount: true,
+            );
 
             $list->touch();
 
-            return $item->fresh(['category', 'addedBy', 'checkedBy']);
+            return $item->fresh(['category', 'addedBy:id,name', 'checkedBy:id,name']);
         });
+    }
+
+    public function syncCatalogFromEdit(
+        int $shopId,
+        string $name,
+        ?int $categoryId,
+        ?string $quantity,
+    ): void {
+        $trimmed = trim($name);
+        if ($trimmed === '') {
+            return;
+        }
+
+        $this->upsertCatalogEntry(
+            shopId: $shopId,
+            name: $trimmed,
+            normalized: $this->normalizeItemName($trimmed),
+            categoryId: $categoryId,
+            quantity: $quantity,
+            incrementCount: false,
+        );
+    }
+
+    private function upsertCatalogEntry(
+        int $shopId,
+        string $name,
+        string $normalized,
+        ?int $categoryId,
+        ?string $quantity,
+        bool $incrementCount,
+    ): void {
+        $catalog = ShopItemCatalog::query()
+            ->where('shop_id', $shopId)
+            ->where('normalized_name', $normalized)
+            ->first();
+
+        if ($catalog !== null) {
+            $catalog->name = $name;
+            if ($categoryId !== null) {
+                $catalog->default_category_id = $categoryId;
+            }
+            if ($quantity !== null) {
+                $catalog->default_quantity = $quantity;
+            }
+            if ($incrementCount) {
+                $catalog->times_added = $catalog->times_added + 1;
+                $catalog->last_added_at = now();
+            }
+            $catalog->save();
+
+            return;
+        }
+
+        try {
+            ShopItemCatalog::create([
+                'shop_id' => $shopId,
+                'name' => $name,
+                'normalized_name' => $normalized,
+                'default_category_id' => $categoryId,
+                'default_quantity' => $quantity,
+                'times_added' => 1,
+                'last_added_at' => now(),
+            ]);
+        } catch (UniqueConstraintViolationException) {
+            ShopItemCatalog::query()
+                ->where('shop_id', $shopId)
+                ->where('normalized_name', $normalized)
+                ->update([
+                    'name' => $name,
+                    'default_category_id' => $categoryId,
+                    'default_quantity' => $quantity,
+                    'last_added_at' => now(),
+                ]);
+        }
     }
 
     public function toggleItem(ShoppingListItem $item, User $user, ?bool $checked = null): ShoppingListItem
@@ -180,25 +240,38 @@ class TrolleyService
 
         $item->shoppingList()->touch();
 
-        return $item->fresh(['category', 'addedBy', 'checkedBy']);
+        return $item->fresh(['category', 'addedBy:id,name', 'checkedBy:id,name']);
     }
 
+    /**
+     * @return array{completed: bool, fresh_list: ShoppingList, carried_over: int}
+     */
     public function completeList(
         ShoppingList $list,
         User $user,
         bool $carryOverUnchecked = true,
         ?string $notes = null,
-    ): ShoppingList {
-        return DB::transaction(function () use ($list, $user, $carryOverUnchecked, $notes): ShoppingList {
+    ): array {
+        return DB::transaction(function () use ($list, $user, $carryOverUnchecked, $notes): array {
+            $updatedRows = ShoppingList::query()
+                ->where('id', $list->id)
+                ->where('status', ShoppingList::STATUS_ACTIVE)
+                ->update([
+                    'status' => ShoppingList::STATUS_COMPLETED,
+                    'completed_by' => $user->id,
+                    'completed_at' => now(),
+                    'notes' => ($notes !== null && trim($notes) !== '') ? trim($notes) : $list->notes,
+                ]);
+
             $shop = $list->shop;
 
-            $list->status = ShoppingList::STATUS_COMPLETED;
-            $list->completed_by = $user->id;
-            $list->completed_at = now();
-            if ($notes !== null && trim($notes) !== '') {
-                $list->notes = trim($notes);
+            if ($updatedRows === 0) {
+                return [
+                    'completed' => false,
+                    'fresh_list' => $this->getOrCreateActiveList($shop, $user),
+                    'carried_over' => 0,
+                ];
             }
-            $list->save();
 
             $freshList = $shop->lists()->create([
                 'title' => null,
@@ -206,6 +279,7 @@ class TrolleyService
                 'created_by' => $user->id,
             ]);
 
+            $carriedOver = 0;
             if ($carryOverUnchecked) {
                 $uncheckedItems = $list->items()
                     ->where('is_checked', false)
@@ -217,76 +291,86 @@ class TrolleyService
                     $item->shopping_list_id = $freshList->id;
                     $item->sort_order = $idx + 1;
                     $item->save();
+                    $carriedOver++;
                 }
             }
 
-            return $freshList;
+            return [
+                'completed' => true,
+                'fresh_list' => $freshList,
+                'carried_over' => $carriedOver,
+            ];
         });
     }
 
     /**
-     * Copy items from a completed list onto the shop's current active list.
+     * Copy items from a completed list onto the shop's current active list in a single transaction.
      *
      * @param  list<int>|null  $itemIds
      */
     public function restockFromList(ShoppingList $completedList, User $user, ?array $itemIds = null): int
     {
-        $shop = $completedList->shop;
-        $activeList = $this->getOrCreateActiveList($shop, $user);
+        return DB::transaction(function () use ($completedList, $user, $itemIds): int {
+            $shop = $completedList->shop;
+            $activeList = $this->getOrCreateActiveList($shop, $user);
 
-        $existingUnchecked = $activeList->items()
-            ->where('is_checked', false)
-            ->pluck('name')
-            ->map(fn (string $n) => $this->normalizeItemName($n))
-            ->flip();
+            $existingUnchecked = $activeList->items()
+                ->where('is_checked', false)
+                ->pluck('name')
+                ->map(fn (string $n) => $this->normalizeItemName($n))
+                ->flip();
 
-        $query = $completedList->items()->orderBy('sort_order')->orderBy('id');
-        if ($itemIds !== null && count($itemIds) > 0) {
-            $query->whereIn('id', $itemIds);
-        }
-
-        $added = 0;
-        foreach ($query->get() as $sourceItem) {
-            $normalized = $this->normalizeItemName($sourceItem->name);
-            if ($existingUnchecked->has($normalized)) {
-                continue;
+            $query = $completedList->items()->orderBy('sort_order')->orderBy('id');
+            if ($itemIds !== null && count($itemIds) > 0) {
+                $query->whereIn('id', $itemIds);
             }
 
-            $this->addItem(
-                list: $activeList,
-                user: $user,
-                name: $sourceItem->name,
-                quantity: $sourceItem->quantity,
-                note: $sourceItem->note,
-                categoryId: $sourceItem->shop_category_id,
-            );
-            $existingUnchecked->put($normalized, true);
-            $added++;
-        }
+            $nextSort = ((int) $activeList->items()->max('sort_order')) + 1;
+            $added = 0;
 
-        return $added;
+            foreach ($query->get() as $sourceItem) {
+                $normalized = $this->normalizeItemName($sourceItem->name);
+                if ($existingUnchecked->has($normalized)) {
+                    continue;
+                }
+
+                $activeList->items()->create([
+                    'shop_category_id' => $sourceItem->shop_category_id,
+                    'name' => $sourceItem->name,
+                    'quantity' => $sourceItem->quantity,
+                    'note' => $sourceItem->note,
+                    'is_checked' => false,
+                    'added_by' => $user->id,
+                    'sort_order' => $nextSort++,
+                ]);
+
+                $this->upsertCatalogEntry(
+                    shopId: $shop->id,
+                    name: $sourceItem->name,
+                    normalized: $normalized,
+                    categoryId: $sourceItem->shop_category_id,
+                    quantity: $sourceItem->quantity,
+                    incrementCount: true,
+                );
+
+                $existingUnchecked->put($normalized, true);
+                $added++;
+            }
+
+            if ($added > 0) {
+                $activeList->touch();
+            }
+
+            return $added;
+        });
     }
 
     /**
      * @return array<string, mixed>
      */
-    public function serializeActiveListPayload(Shop $shop): array
+    public function serializeItem(ShoppingListItem $item): array
     {
-        $list = $this->getOrCreateActiveList($shop);
-        $list->load([
-            'items' => fn ($q) => $q->with(['category', 'addedBy:id,name', 'checkedBy:id,name'])
-                ->orderBy('sort_order')
-                ->orderBy('id'),
-        ]);
-        $categories = $shop->categories()->get(['id', 'name', 'sort_order']);
-        $catalog = $shop->catalogItems()
-            ->with('defaultCategory:id,name')
-            ->orderByDesc('times_added')
-            ->orderByDesc('last_added_at')
-            ->limit(60)
-            ->get();
-
-        $items = $list->items->map(fn (ShoppingListItem $item): array => [
+        return [
             'id' => $item->id,
             'name' => $item->name,
             'quantity' => $item->quantity,
@@ -299,20 +383,56 @@ class TrolleyService
             'checked_by_name' => $item->checkedBy?->name,
             'added_by_name' => $item->addedBy?->name,
             'sort_order' => $item->sort_order,
-        ])->values();
+        ];
+    }
+
+    /**
+     * Lean serialization for in-store Shop mode and background polling (skips catalog/categories queries).
+     *
+     * @return array<string, mixed>
+     */
+    public function serializeActiveListOnly(Shop $shop): array
+    {
+        $list = $this->getOrCreateActiveList($shop);
+        $list->load([
+            'items' => fn ($q) => $q->with(['category:id,name,sort_order', 'addedBy:id,name', 'checkedBy:id,name'])
+                ->orderBy('sort_order')
+                ->orderBy('id'),
+        ]);
+
+        $items = $list->items->map(fn (ShoppingListItem $item): array => $this->serializeItem($item))->values();
 
         return [
-            'list' => [
-                'id' => $list->id,
-                'shop_id' => $list->shop_id,
-                'title' => $list->title,
-                'status' => $list->status,
-                'updated_at' => $list->updated_at?->toIso8601String(),
-                'remaining_count' => $items->where('is_checked', false)->count(),
-                'checked_count' => $items->where('is_checked', true)->count(),
-                'total_count' => $items->count(),
-                'items' => $items,
-            ],
+            'id' => $list->id,
+            'shop_id' => $list->shop_id,
+            'title' => $list->title,
+            'status' => $list->status,
+            'updated_at' => $list->updated_at?->toIso8601String(),
+            'remaining_count' => $items->where('is_checked', false)->count(),
+            'checked_count' => $items->where('is_checked', true)->count(),
+            'total_count' => $items->count(),
+            'items' => $items,
+        ];
+    }
+
+    /**
+     * Full serialization for List Builder (includes categories and catalog suggestions).
+     *
+     * @return array<string, mixed>
+     */
+    public function serializeActiveListPayload(Shop $shop): array
+    {
+        $list = $this->serializeActiveListOnly($shop);
+        $categories = $shop->categories()->get(['id', 'name', 'sort_order']);
+        $catalog = $shop->catalogItems()
+            ->with('defaultCategory:id,name')
+            ->orderByDesc('times_added')
+            ->orderByDesc('last_added_at')
+            ->limit(60)
+            ->get();
+
+        return [
+            'list' => $list,
             'categories' => $categories->map(fn (ShopCategory $c): array => [
                 'id' => $c->id,
                 'name' => $c->name,
@@ -337,7 +457,7 @@ class TrolleyService
         $completedLists = ShoppingList::query()
             ->where('status', ShoppingList::STATUS_COMPLETED)
             ->with('shop:id,name,color')
-            ->withCount('items')
+            ->withCount(['items as bought_items_count' => fn ($q) => $q->where('is_checked', true)])
             ->orderByDesc('completed_at')
             ->get();
 
@@ -346,12 +466,8 @@ class TrolleyService
             ->whereHas('shoppingList', fn ($q) => $q->where('status', ShoppingList::STATUS_ACTIVE))
             ->count();
 
-        $totalItemsBought = ShoppingListItem::query()
-            ->where('is_checked', true)
-            ->whereHas('shoppingList', fn ($q) => $q->where('status', ShoppingList::STATUS_COMPLETED))
-            ->count();
+        $totalItemsBought = (int) $completedLists->sum('bought_items_count');
 
-        // Trips per shop
         $tripsPerShop = $completedLists
             ->groupBy('shop_id')
             ->map(function ($group) {
@@ -361,14 +477,13 @@ class TrolleyService
                     'shop_name' => $shop?->name ?? 'Unknown',
                     'color' => $shop?->color ?? 'emerald',
                     'trips' => $group->count(),
-                    'items' => (int) $group->sum('items_count'),
+                    'items' => (int) $group->sum('bought_items_count'),
                 ];
             })
             ->sortByDesc('trips')
             ->values()
             ->all();
 
-        // Monthly trips over the last 6 months
         $now = CarbonImmutable::now()->startOfMonth();
         $months = [];
         for ($i = 5; $i >= 0; $i--) {
@@ -388,11 +503,10 @@ class TrolleyService
             $key = $list->completed_at->format('Y-m');
             if (isset($months[$key])) {
                 $months[$key]['trips']++;
-                $months[$key]['items'] += (int) $list->items_count;
+                $months[$key]['items'] += (int) $list->bought_items_count;
             }
         }
 
-        // Top 10 most frequently added items
         $topItems = ShopItemCatalog::query()
             ->with('shop:id,name')
             ->orderByDesc('times_added')
@@ -426,7 +540,7 @@ class TrolleyService
     public function exportJson(): array
     {
         $shops = Shop::query()
-            ->with(['categories', 'lists.items', 'catalogItems'])
+            ->with(['categories', 'lists.items.category', 'catalogItems'])
             ->orderBy('sort_order')
             ->orderBy('id')
             ->get();
