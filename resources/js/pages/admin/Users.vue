@@ -527,7 +527,7 @@ function formatCreatedAt(iso: string | null): string {
                                 {{
                                     isLastAdminSelected
                                         ? 'At least one administrator must remain.'
-                                        : 'Allow this user to manage all Momentum accounts.'
+                                        : 'Allow this user to manage all Trolley household accounts.'
                                 }}
                             </div>
                         </div>

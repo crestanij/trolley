@@ -13,7 +13,7 @@ class UserAdminCommand extends Command
         {user? : User ID or email address}
         {--revoke : Revoke administrator privileges instead of granting them}';
 
-    protected $description = 'Grant or revoke administrator privileges for a Momentum user';
+    protected $description = 'Grant or revoke administrator privileges for a Trolley user';
 
     public function handle(UserManagementService $userManagement): int
     {

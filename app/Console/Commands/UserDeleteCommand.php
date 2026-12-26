@@ -13,7 +13,7 @@ class UserDeleteCommand extends Command
         {user? : User ID or email address}
         {--force : Skip confirmation prompt}';
 
-    protected $description = 'Delete a Momentum user account and all of its workout data';
+    protected $description = 'Delete a Trolley user account';
 
     public function handle(UserManagementService $userManagement): int
     {

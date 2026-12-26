@@ -15,7 +15,7 @@ class UserResetPasswordCommand extends Command
         {--password= : New password}
         {--generate : Generate a secure random password}';
 
-    protected $description = 'Reset a Momentum user password locally and revoke active sessions';
+    protected $description = 'Reset a Trolley user password locally and revoke active sessions';
 
     public function handle(UserManagementService $userManagement): int
     {

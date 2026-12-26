@@ -19,7 +19,7 @@ class UserCreateCommand extends Command
         {--no-admin : Explicitly create as a standard user}
         {--generate : Generate a secure random password}';
 
-    protected $description = 'Create a new Momentum user account';
+    protected $description = 'Create a new Trolley user account';
 
     public function handle(UserManagementService $userManagement): int
     {

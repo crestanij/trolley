@@ -25,7 +25,7 @@ const submit = () => {
 </script>
 
 <template>
-    <AuthBase title="Create your Momentum account" description="Enter your details below to get started">
+    <AuthBase title="Create your Trolley account" description="Enter your details below to create the first admin account">
         <Head title="Register" />
 
         <form @submit.prevent="submit" class="flex flex-col gap-6">
