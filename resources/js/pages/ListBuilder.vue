@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import CompleteShopDialog from '@/components/trolley/CompleteShopDialog.vue';
+import ScanListDialog from '@/components/trolley/ScanListDialog.vue';
 import { Button } from '@/components/ui/button';
 import {
     Dialog,
@@ -29,6 +30,7 @@ import { show as showShopRoute } from '@routes/shop/index';
 import { index as shopsIndexRoute } from '@routes/shops/index';
 import { Head, Link, router, useForm } from '@inertiajs/vue3';
 import {
+    Camera,
     Check,
     CheckCheck,
     ChevronDown,
@@ -50,6 +52,7 @@ interface Props {
     activeList: ActiveShoppingList;
     categories: ShopCategoryItem[];
     catalog: CatalogSuggestion[];
+    ocrEngine: 'gemini' | 'tesseract';
 }
 
 const props = defineProps<Props>();
@@ -62,6 +65,7 @@ const breadcrumbs = computed<BreadcrumbItemType[]>(() => [
 const showFrequentDrawer = ref(false);
 const showAddDetails = ref(false);
 const showCompleteDialog = ref(false);
+const showScanDialog = ref(false);
 const editingItem = ref<ShoppingItem | null>(null);
 const isAdding = ref(false);
 const addError = ref<string | null>(null);
@@ -90,7 +94,7 @@ const {
     toRef(props, 'activeShop'),
     toRef(props, 'activeList'),
     {
-        isPaused: () => isAdding.value || editingItem.value !== null || showCompleteDialog.value,
+        isPaused: () => isAdding.value || editingItem.value !== null || showCompleteDialog.value || showScanDialog.value,
         onShopChange: () => {
             addName.value = '';
             addQuantity.value = '';
@@ -100,6 +104,7 @@ const {
             showAddDetails.value = false;
             editingItem.value = null;
             showCompleteDialog.value = false;
+            showScanDialog.value = false;
         },
     },
 );
@@ -221,6 +226,16 @@ function quickAddSuggestion(suggestion: CatalogSuggestion) {
     });
 }
 
+function handleOcrImported(payload: { items: ShoppingItem[]; updated_at: string | null }) {
+    if (payload.items.length > 0) {
+        localItems.value = [...localItems.value, ...payload.items];
+        updateShopBadgeDelta(props.activeShop.id, payload.items.length, 0);
+    }
+    if (payload.updated_at) {
+        lastUpdatedAt.value = payload.updated_at;
+    }
+}
+
 // Edit item dialog
 const editForm = useForm({
     name: '',
@@ -325,13 +340,24 @@ function deleteItem(item: ShoppingItem) {
 
                     <div class="flex shrink-0 items-center gap-1.5">
                         <Button
+                            type="button"
+                            variant="outline"
+                            class="min-h-10 gap-1.5 rounded-xl px-3 text-xs font-semibold"
+                            title="Scan a photo of a handwritten list"
+                            @click="showScanDialog = true"
+                        >
+                            <Camera class="size-4 text-emerald-600 dark:text-emerald-400" />
+                            <span>Scan</span>
+                        </Button>
+
+                        <Button
                             v-if="totalCount > 0"
                             as-child
                             class="min-h-10 gap-1.5 rounded-xl !bg-emerald-600 px-3.5 text-xs font-semibold !text-white hover:!bg-emerald-700"
                         >
                             <Link :href="showShopRoute.url(activeShop.id)">
                                 <ShoppingCart class="size-4" />
-                                <span>Shop Now</span>
+                                <span>Shop</span>
                             </Link>
                         </Button>
 
@@ -626,6 +652,16 @@ function deleteItem(item: ShoppingItem) {
             :list-id="activeList.id"
             :shop-name="activeShop.name"
             :remaining-count="remainingItems.length"
+        />
+
+        <ScanListDialog
+            v-model:open="showScanDialog"
+            :list-id="activeList.id"
+            :shop-name="activeShop.name"
+            :use-aisles="activeShop.use_aisles"
+            :categories="categories"
+            :ocr-engine="ocrEngine"
+            @imported="handleOcrImported"
         />
     </AppLayout>
 </template>

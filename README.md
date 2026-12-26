@@ -9,6 +9,7 @@
 - **Android-First Shopping Experience:** Sticky thumb-zone quick-add bar, `>= 52px` one-tap tick rows, live `X left · Y in trolley` progress bar, collapsible **In Trolley** section, Screen Wake Lock toggle, and silent 10-second live sync across household devices.
 - **Multi-Shop Support:** Starts with **Groceries** (with customizable aisles like Produce, Dairy & Eggs, Pantry, Frozen) and lets you add any other shop (*Bunnings*, *Chemist*, *Butcher*, etc.) with custom icons, colors, and optional aisle grouping.
 - **Smart Staples & Autocomplete:** Remembers items you've added per shop along with their usual aisle, offering instant autocomplete and 1-tap frequent staple chips.
+- **Handwritten List OCR Import:** Snap or upload a photo of a handwritten list directly from **List Builder** to digitise and review items before adding them. Uses **Gemini Vision AI** when `GEMINI_API_KEY` is configured (best for messy handwriting + auto-aisles) with automatic local **Tesseract OCR** fallback.
 - **Complete Shop & Start Fresh:** Mark a list completed anytime—if any items weren't ticked off, choose whether to carry them over to the fresh list or start completely blank.
 - **History & Insights:** Browse completed trips by shop, restock single items or whole past lists back onto your active list, download JSON backups, and view ECharts household shopping stats.
 - **Invite-Only Multi-User Auth:** The first account created automatically becomes **Administrator**; afterwards registration locks down to invite-only, managed via **Admin → Users** (`/admin/users`), **Admin → Login Logs**, or Artisan CLI commands. Optional Cloudflare Access JWT SSO is built in.
@@ -145,6 +146,8 @@ Confirm `(docker)` appears in `id`, then follow Steps 1–6 in **Option 1** abov
 | `CF_ACCESS_ENABLED` | No | `false` | Set to `true` to enforce Cloudflare Access Zero Trust JWT verification (`Cf-Access-Jwt-Assertion`). |
 | `CF_ACCESS_TEAM_DOMAIN` | If CF Access | *(blank)* | Your Cloudflare Zero Trust team URL (`https://myteam.cloudflareaccess.com`). |
 | `CF_ACCESS_AUD` | If CF Access | *(blank)* | Application Audience (AUD) tag from Cloudflare Zero Trust → Access → Applications → Overview. |
+| `GEMINI_API_KEY` | No | *(blank)* | Optional Google Gemini API key for high-accuracy handwritten list OCR (and auto-aisle assignment). If blank, Trolley automatically falls back to built-in local Tesseract OCR. |
+| `GEMINI_MODEL` | No | `gemini-2.5-flash` | Gemini model used for handwritten list OCR when `GEMINI_API_KEY` is set. |
 
 ---
 

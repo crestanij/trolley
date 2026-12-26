@@ -5,16 +5,22 @@ namespace App\Http\Controllers;
 use App\Models\Shop;
 use App\Models\ShoppingList;
 use App\Models\ShoppingListItem;
+use App\Services\ListOcrService;
 use App\Services\TrolleyService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Inertia\Inertia;
 use Inertia\Response;
+use RuntimeException;
 
 class ShopListController extends Controller
 {
-    public function __construct(private readonly TrolleyService $trolley) {}
+    public function __construct(
+        private readonly TrolleyService $trolley,
+        private readonly ListOcrService $ocr,
+    ) {}
 
     /**
      * Clean, distraction-free in-store Shopping mode.
@@ -44,6 +50,7 @@ class ShopListController extends Controller
             'activeList' => $payload['list'],
             'categories' => $payload['categories'],
             'catalog' => $payload['catalog'],
+            'ocrEngine' => $this->ocr->hasGeminiConfigured() ? 'gemini' : 'tesseract',
         ]);
     }
 
@@ -109,6 +116,68 @@ class ShopListController extends Controller
         }
 
         return back();
+    }
+
+    public function ocrList(Request $request, ShoppingList $shoppingList): JsonResponse
+    {
+        if ($shoppingList->status !== ShoppingList::STATUS_ACTIVE) {
+            return response()->json(['message' => 'Cannot scan into a completed list.'], 422);
+        }
+
+        $validated = $request->validate([
+            'photo' => ['required', 'file', 'mimes:jpg,jpeg,png,webp,gif', 'max:12288'],
+        ]);
+
+        try {
+            $result = $this->ocr->extractItems($validated['photo'], $shoppingList->shop);
+        } catch (RuntimeException $e) {
+            return response()->json(['message' => $e->getMessage()], 422);
+        }
+
+        return response()->json($result);
+    }
+
+    public function storeItemsBulk(Request $request, ShoppingList $shoppingList): JsonResponse
+    {
+        if ($shoppingList->status !== ShoppingList::STATUS_ACTIVE) {
+            return response()->json(['message' => 'Cannot add items to a completed list.'], 422);
+        }
+
+        $validated = $request->validate([
+            'items' => ['required', 'array', 'min:1', 'max:100'],
+            'items.*.name' => ['required', 'string', 'max:150'],
+            'items.*.quantity' => ['nullable', 'string', 'max:40'],
+            'items.*.note' => ['nullable', 'string', 'max:255'],
+            'items.*.shop_category_id' => ['nullable', 'integer'],
+        ]);
+
+        $user = $request->user();
+        $created = DB::transaction(function () use ($validated, $shoppingList, $user): array {
+            $serialized = [];
+            foreach ($validated['items'] as $entry) {
+                $name = trim((string) $entry['name']);
+                if ($name === '') {
+                    continue;
+                }
+                $item = $this->trolley->addItem(
+                    list: $shoppingList,
+                    user: $user,
+                    name: $name,
+                    quantity: $entry['quantity'] ?? null,
+                    note: $entry['note'] ?? null,
+                    categoryId: isset($entry['shop_category_id']) ? (int) $entry['shop_category_id'] : null,
+                );
+                $serialized[] = $this->trolley->serializeItem($item);
+            }
+
+            return $serialized;
+        });
+
+        return response()->json([
+            'items' => $created,
+            'added_count' => count($created),
+            'updated_at' => $shoppingList->fresh()?->updated_at?->toIso8601String(),
+        ], 201);
     }
 
     public function toggleItem(Request $request, ShoppingListItem $item): RedirectResponse|JsonResponse

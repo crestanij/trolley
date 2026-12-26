@@ -32,6 +32,8 @@ RUN apk add --no-cache \
     libzip-dev \
     icu-dev \
     oniguruma-dev \
+    tesseract-ocr \
+    tesseract-ocr-data-eng \
     && docker-php-ext-install -j$(nproc) pdo_sqlite intl mbstring zip opcache pcntl \
     && rm -rf /var/cache/apk/*
 

@@ -1,7 +1,7 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition, type RouteFormDefinition, applyUrlDefaults } from './../../wayfinder'
 /**
 * @see \App\Http\Controllers\ShopListController::index
- * @see app/Http/Controllers/ShopListController.php:36
+ * @see app/Http/Controllers/ShopListController.php:42
  * @route '/builder'
  */
 export const index = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -16,7 +16,7 @@ index.definition = {
 
 /**
 * @see \App\Http\Controllers\ShopListController::index
- * @see app/Http/Controllers/ShopListController.php:36
+ * @see app/Http/Controllers/ShopListController.php:42
  * @route '/builder'
  */
 index.url = (options?: RouteQueryOptions) => {
@@ -25,7 +25,7 @@ index.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\ShopListController::index
- * @see app/Http/Controllers/ShopListController.php:36
+ * @see app/Http/Controllers/ShopListController.php:42
  * @route '/builder'
  */
 index.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -34,7 +34,7 @@ index.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 })
 /**
 * @see \App\Http\Controllers\ShopListController::index
- * @see app/Http/Controllers/ShopListController.php:36
+ * @see app/Http/Controllers/ShopListController.php:42
  * @route '/builder'
  */
 index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -44,7 +44,7 @@ index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
     /**
 * @see \App\Http\Controllers\ShopListController::index
- * @see app/Http/Controllers/ShopListController.php:36
+ * @see app/Http/Controllers/ShopListController.php:42
  * @route '/builder'
  */
     const indexForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -54,7 +54,7 @@ index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
             /**
 * @see \App\Http\Controllers\ShopListController::index
- * @see app/Http/Controllers/ShopListController.php:36
+ * @see app/Http/Controllers/ShopListController.php:42
  * @route '/builder'
  */
         indexForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -63,7 +63,7 @@ index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
         })
             /**
 * @see \App\Http\Controllers\ShopListController::index
- * @see app/Http/Controllers/ShopListController.php:36
+ * @see app/Http/Controllers/ShopListController.php:42
  * @route '/builder'
  */
         indexForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -79,7 +79,7 @@ index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     index.form = indexForm
 /**
 * @see \App\Http\Controllers\ShopListController::show
- * @see app/Http/Controllers/ShopListController.php:36
+ * @see app/Http/Controllers/ShopListController.php:42
  * @route '/builder/{shop}'
  */
 export const show = (args: { shop: number | { id: number } } | [shop: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -94,7 +94,7 @@ show.definition = {
 
 /**
 * @see \App\Http\Controllers\ShopListController::show
- * @see app/Http/Controllers/ShopListController.php:36
+ * @see app/Http/Controllers/ShopListController.php:42
  * @route '/builder/{shop}'
  */
 show.url = (args: { shop: number | { id: number } } | [shop: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
@@ -127,7 +127,7 @@ show.url = (args: { shop: number | { id: number } } | [shop: number | { id: numb
 
 /**
 * @see \App\Http\Controllers\ShopListController::show
- * @see app/Http/Controllers/ShopListController.php:36
+ * @see app/Http/Controllers/ShopListController.php:42
  * @route '/builder/{shop}'
  */
 show.get = (args: { shop: number | { id: number } } | [shop: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -136,7 +136,7 @@ show.get = (args: { shop: number | { id: number } } | [shop: number | { id: numb
 })
 /**
 * @see \App\Http\Controllers\ShopListController::show
- * @see app/Http/Controllers/ShopListController.php:36
+ * @see app/Http/Controllers/ShopListController.php:42
  * @route '/builder/{shop}'
  */
 show.head = (args: { shop: number | { id: number } } | [shop: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -146,7 +146,7 @@ show.head = (args: { shop: number | { id: number } } | [shop: number | { id: num
 
     /**
 * @see \App\Http\Controllers\ShopListController::show
- * @see app/Http/Controllers/ShopListController.php:36
+ * @see app/Http/Controllers/ShopListController.php:42
  * @route '/builder/{shop}'
  */
     const showForm = (args: { shop: number | { id: number } } | [shop: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -156,7 +156,7 @@ show.head = (args: { shop: number | { id: number } } | [shop: number | { id: num
 
             /**
 * @see \App\Http\Controllers\ShopListController::show
- * @see app/Http/Controllers/ShopListController.php:36
+ * @see app/Http/Controllers/ShopListController.php:42
  * @route '/builder/{shop}'
  */
         showForm.get = (args: { shop: number | { id: number } } | [shop: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -165,7 +165,7 @@ show.head = (args: { shop: number | { id: number } } | [shop: number | { id: num
         })
             /**
 * @see \App\Http\Controllers\ShopListController::show
- * @see app/Http/Controllers/ShopListController.php:36
+ * @see app/Http/Controllers/ShopListController.php:42
  * @route '/builder/{shop}'
  */
         showForm.head = (args: { shop: number | { id: number } } | [shop: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({

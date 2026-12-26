@@ -7,7 +7,10 @@ use App\Models\ShopItemCatalog;
 use App\Models\ShoppingList;
 use App\Models\ShoppingListItem;
 use App\Models\User;
+use App\Services\ListOcrService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Http;
 use Tests\TestCase;
 
 class TrolleyTest extends TestCase
@@ -178,5 +181,87 @@ class TrolleyTest extends TestCase
         // Complete list, then verify completed items cannot be toggled
         $this->actingAs($user)->post("/lists/{$list->id}/complete", ['carry_over_unchecked' => false])->assertRedirect();
         $this->actingAs($user)->patchJson("/items/{$itemId}/toggle", ['is_checked' => true])->assertStatus(422);
+    }
+
+    public function test_ocr_photo_scan_with_gemini_parser_and_bulk_import(): void
+    {
+        $user = User::factory()->create(['is_admin' => true]);
+        $this->actingAs($user)->get('/builder')->assertOk();
+
+        $groceries = Shop::where('name', 'Groceries')->firstOrFail();
+        $dairy = $groceries->categories()->where('name', 'Dairy & Eggs')->firstOrFail();
+        $produce = $groceries->categories()->where('name', 'Produce')->firstOrFail();
+        $list = $groceries->activeList()->firstOrFail();
+
+        // 1. Test Gemini Vision OCR endpoint with mocked response
+        config()->set('services.gemini.api_key', 'test-gemini-key');
+        config()->set('services.gemini.model', 'gemini-2.5-flash');
+
+        Http::fake([
+            'https://generativelanguage.googleapis.com/*' => Http::response([
+                'candidates' => [
+                    [
+                        'content' => [
+                            'parts' => [
+                                [
+                                    'text' => json_encode([
+                                        'items' => [
+                                            ['name' => 'Oat Milk', 'quantity' => '2L', 'note' => 'Barista', 'category' => 'Dairy & Eggs'],
+                                            ['name' => 'Avocados', 'quantity' => '3', 'note' => 'ripe', 'category' => 'Produce'],
+                                        ],
+                                    ]),
+                                ],
+                            ],
+                        ],
+                    ],
+                ],
+            ], 200),
+        ]);
+
+        // Valid 1x1 PNG bytes for upload
+        $pngBytes = base64_decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=');
+        $photo = UploadedFile::fake()->createWithContent('handwritten.png', $pngBytes);
+
+        $ocrResponse = $this->actingAs($user)->postJson("/lists/{$list->id}/ocr", [
+            'photo' => $photo,
+        ]);
+
+        $ocrResponse->assertOk()
+            ->assertJsonPath('engine', 'gemini')
+            ->assertJsonCount(2, 'items')
+            ->assertJsonPath('items.0.name', 'Oat Milk')
+            ->assertJsonPath('items.0.quantity', '2L')
+            ->assertJsonPath('items.0.shop_category_id', $dairy->id)
+            ->assertJsonPath('items.1.name', 'Avocados')
+            ->assertJsonPath('items.1.shop_category_id', $produce->id);
+
+        // 2. Test Tesseract plain-text parser handles bullets, quantities, and noise
+        $parsed = app(ListOcrService::class)->parseRawTextToItems(
+            "- 2x Milk\n• 500g beef mince\n1. Bananas\n?\n2x milk\n",
+            $groceries,
+        );
+        $this->assertCount(3, $parsed);
+        $this->assertSame('2x', $parsed[0]['quantity']);
+        $this->assertSame('Milk', $parsed[0]['name']);
+        $this->assertSame('500g', $parsed[1]['quantity']);
+        $this->assertSame('Beef mince', $parsed[1]['name']);
+        $this->assertSame('Bananas', $parsed[2]['name']);
+
+        // 3. Test bulk import adds all confirmed items cleanly
+        $bulkResponse = $this->actingAs($user)->postJson("/lists/{$list->id}/items/bulk", [
+            'items' => [
+                ['name' => 'Oat Milk', 'quantity' => '2L', 'note' => 'Barista', 'shop_category_id' => $dairy->id],
+                ['name' => 'Avocados', 'quantity' => '3', 'note' => 'ripe', 'shop_category_id' => $produce->id],
+            ],
+        ]);
+
+        $bulkResponse->assertCreated()->assertJsonPath('added_count', 2);
+        $this->assertSame(2, $list->items()->count());
+
+        // Bulk import rejected on completed lists
+        $this->actingAs($user)->post("/lists/{$list->id}/complete", ['carry_over_unchecked' => false])->assertRedirect();
+        $this->actingAs($user)->postJson("/lists/{$list->id}/items/bulk", [
+            'items' => [['name' => 'Cheese']],
+        ])->assertStatus(422);
     }
 }

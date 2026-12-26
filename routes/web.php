@@ -17,6 +17,8 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/builder/{shop}', [ShopListController::class, 'builder'])->name('builder.show');
 
     Route::post('/lists/{shoppingList}/items', [ShopListController::class, 'storeItem'])->name('lists.items.store');
+    Route::post('/lists/{shoppingList}/items/bulk', [ShopListController::class, 'storeItemsBulk'])->name('lists.items.bulk');
+    Route::post('/lists/{shoppingList}/ocr', [ShopListController::class, 'ocrList'])->name('lists.ocr');
     Route::post('/lists/{shoppingList}/complete', [ShopListController::class, 'completeList'])->name('lists.complete');
 
     Route::patch('/items/{item}/toggle', [ShopListController::class, 'toggleItem'])->name('items.toggle');

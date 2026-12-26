@@ -1,7 +1,7 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition, type RouteFormDefinition, applyUrlDefaults } from './../../../../wayfinder'
 /**
 * @see \App\Http\Controllers\ShopListController::index
- * @see app/Http/Controllers/ShopListController.php:22
+ * @see app/Http/Controllers/ShopListController.php:28
  * @route '/'
  */
 const index980bb49ee7ae63891f1d891d2fbcf1c9 = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -16,7 +16,7 @@ index980bb49ee7ae63891f1d891d2fbcf1c9.definition = {
 
 /**
 * @see \App\Http\Controllers\ShopListController::index
- * @see app/Http/Controllers/ShopListController.php:22
+ * @see app/Http/Controllers/ShopListController.php:28
  * @route '/'
  */
 index980bb49ee7ae63891f1d891d2fbcf1c9.url = (options?: RouteQueryOptions) => {
@@ -25,7 +25,7 @@ index980bb49ee7ae63891f1d891d2fbcf1c9.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\ShopListController::index
- * @see app/Http/Controllers/ShopListController.php:22
+ * @see app/Http/Controllers/ShopListController.php:28
  * @route '/'
  */
 index980bb49ee7ae63891f1d891d2fbcf1c9.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -34,7 +34,7 @@ index980bb49ee7ae63891f1d891d2fbcf1c9.get = (options?: RouteQueryOptions): Route
 })
 /**
 * @see \App\Http\Controllers\ShopListController::index
- * @see app/Http/Controllers/ShopListController.php:22
+ * @see app/Http/Controllers/ShopListController.php:28
  * @route '/'
  */
 index980bb49ee7ae63891f1d891d2fbcf1c9.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -44,7 +44,7 @@ index980bb49ee7ae63891f1d891d2fbcf1c9.head = (options?: RouteQueryOptions): Rout
 
     /**
 * @see \App\Http\Controllers\ShopListController::index
- * @see app/Http/Controllers/ShopListController.php:22
+ * @see app/Http/Controllers/ShopListController.php:28
  * @route '/'
  */
     const index980bb49ee7ae63891f1d891d2fbcf1c9Form = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -54,7 +54,7 @@ index980bb49ee7ae63891f1d891d2fbcf1c9.head = (options?: RouteQueryOptions): Rout
 
             /**
 * @see \App\Http\Controllers\ShopListController::index
- * @see app/Http/Controllers/ShopListController.php:22
+ * @see app/Http/Controllers/ShopListController.php:28
  * @route '/'
  */
         index980bb49ee7ae63891f1d891d2fbcf1c9Form.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -63,7 +63,7 @@ index980bb49ee7ae63891f1d891d2fbcf1c9.head = (options?: RouteQueryOptions): Rout
         })
             /**
 * @see \App\Http\Controllers\ShopListController::index
- * @see app/Http/Controllers/ShopListController.php:22
+ * @see app/Http/Controllers/ShopListController.php:28
  * @route '/'
  */
         index980bb49ee7ae63891f1d891d2fbcf1c9Form.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -79,7 +79,7 @@ index980bb49ee7ae63891f1d891d2fbcf1c9.head = (options?: RouteQueryOptions): Rout
     index980bb49ee7ae63891f1d891d2fbcf1c9.form = index980bb49ee7ae63891f1d891d2fbcf1c9Form
     /**
 * @see \App\Http\Controllers\ShopListController::index
- * @see app/Http/Controllers/ShopListController.php:22
+ * @see app/Http/Controllers/ShopListController.php:28
  * @route '/shop/{shop}'
  */
 const index3e53c4f42dfbfda2af7d9e70ff98db81 = (args: { shop: number | { id: number } } | [shop: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -94,7 +94,7 @@ index3e53c4f42dfbfda2af7d9e70ff98db81.definition = {
 
 /**
 * @see \App\Http\Controllers\ShopListController::index
- * @see app/Http/Controllers/ShopListController.php:22
+ * @see app/Http/Controllers/ShopListController.php:28
  * @route '/shop/{shop}'
  */
 index3e53c4f42dfbfda2af7d9e70ff98db81.url = (args: { shop: number | { id: number } } | [shop: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
@@ -127,7 +127,7 @@ index3e53c4f42dfbfda2af7d9e70ff98db81.url = (args: { shop: number | { id: number
 
 /**
 * @see \App\Http\Controllers\ShopListController::index
- * @see app/Http/Controllers/ShopListController.php:22
+ * @see app/Http/Controllers/ShopListController.php:28
  * @route '/shop/{shop}'
  */
 index3e53c4f42dfbfda2af7d9e70ff98db81.get = (args: { shop: number | { id: number } } | [shop: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -136,7 +136,7 @@ index3e53c4f42dfbfda2af7d9e70ff98db81.get = (args: { shop: number | { id: number
 })
 /**
 * @see \App\Http\Controllers\ShopListController::index
- * @see app/Http/Controllers/ShopListController.php:22
+ * @see app/Http/Controllers/ShopListController.php:28
  * @route '/shop/{shop}'
  */
 index3e53c4f42dfbfda2af7d9e70ff98db81.head = (args: { shop: number | { id: number } } | [shop: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -146,7 +146,7 @@ index3e53c4f42dfbfda2af7d9e70ff98db81.head = (args: { shop: number | { id: numbe
 
     /**
 * @see \App\Http\Controllers\ShopListController::index
- * @see app/Http/Controllers/ShopListController.php:22
+ * @see app/Http/Controllers/ShopListController.php:28
  * @route '/shop/{shop}'
  */
     const index3e53c4f42dfbfda2af7d9e70ff98db81Form = (args: { shop: number | { id: number } } | [shop: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -156,7 +156,7 @@ index3e53c4f42dfbfda2af7d9e70ff98db81.head = (args: { shop: number | { id: numbe
 
             /**
 * @see \App\Http\Controllers\ShopListController::index
- * @see app/Http/Controllers/ShopListController.php:22
+ * @see app/Http/Controllers/ShopListController.php:28
  * @route '/shop/{shop}'
  */
         index3e53c4f42dfbfda2af7d9e70ff98db81Form.get = (args: { shop: number | { id: number } } | [shop: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -165,7 +165,7 @@ index3e53c4f42dfbfda2af7d9e70ff98db81.head = (args: { shop: number | { id: numbe
         })
             /**
 * @see \App\Http\Controllers\ShopListController::index
- * @see app/Http/Controllers/ShopListController.php:22
+ * @see app/Http/Controllers/ShopListController.php:28
  * @route '/shop/{shop}'
  */
         index3e53c4f42dfbfda2af7d9e70ff98db81Form.head = (args: { shop: number | { id: number } } | [shop: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -193,7 +193,7 @@ export const index = {
 
 /**
 * @see \App\Http\Controllers\ShopListController::poll
- * @see app/Http/Controllers/ShopListController.php:50
+ * @see app/Http/Controllers/ShopListController.php:57
  * @route '/shop/{shop}/poll'
  */
 export const poll = (args: { shop: number | { id: number } } | [shop: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -208,7 +208,7 @@ poll.definition = {
 
 /**
 * @see \App\Http\Controllers\ShopListController::poll
- * @see app/Http/Controllers/ShopListController.php:50
+ * @see app/Http/Controllers/ShopListController.php:57
  * @route '/shop/{shop}/poll'
  */
 poll.url = (args: { shop: number | { id: number } } | [shop: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
@@ -241,7 +241,7 @@ poll.url = (args: { shop: number | { id: number } } | [shop: number | { id: numb
 
 /**
 * @see \App\Http\Controllers\ShopListController::poll
- * @see app/Http/Controllers/ShopListController.php:50
+ * @see app/Http/Controllers/ShopListController.php:57
  * @route '/shop/{shop}/poll'
  */
 poll.get = (args: { shop: number | { id: number } } | [shop: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -250,7 +250,7 @@ poll.get = (args: { shop: number | { id: number } } | [shop: number | { id: numb
 })
 /**
 * @see \App\Http\Controllers\ShopListController::poll
- * @see app/Http/Controllers/ShopListController.php:50
+ * @see app/Http/Controllers/ShopListController.php:57
  * @route '/shop/{shop}/poll'
  */
 poll.head = (args: { shop: number | { id: number } } | [shop: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -260,7 +260,7 @@ poll.head = (args: { shop: number | { id: number } } | [shop: number | { id: num
 
     /**
 * @see \App\Http\Controllers\ShopListController::poll
- * @see app/Http/Controllers/ShopListController.php:50
+ * @see app/Http/Controllers/ShopListController.php:57
  * @route '/shop/{shop}/poll'
  */
     const pollForm = (args: { shop: number | { id: number } } | [shop: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -270,7 +270,7 @@ poll.head = (args: { shop: number | { id: number } } | [shop: number | { id: num
 
             /**
 * @see \App\Http\Controllers\ShopListController::poll
- * @see app/Http/Controllers/ShopListController.php:50
+ * @see app/Http/Controllers/ShopListController.php:57
  * @route '/shop/{shop}/poll'
  */
         pollForm.get = (args: { shop: number | { id: number } } | [shop: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -279,7 +279,7 @@ poll.head = (args: { shop: number | { id: number } } | [shop: number | { id: num
         })
             /**
 * @see \App\Http\Controllers\ShopListController::poll
- * @see app/Http/Controllers/ShopListController.php:50
+ * @see app/Http/Controllers/ShopListController.php:57
  * @route '/shop/{shop}/poll'
  */
         pollForm.head = (args: { shop: number | { id: number } } | [shop: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -295,7 +295,7 @@ poll.head = (args: { shop: number | { id: number } } | [shop: number | { id: num
     poll.form = pollForm
 /**
 * @see \App\Http\Controllers\ShopListController::builder
- * @see app/Http/Controllers/ShopListController.php:36
+ * @see app/Http/Controllers/ShopListController.php:42
  * @route '/builder'
  */
 const builderdf255b9ad8fe0c0d7907de23a0d2f5c8 = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -310,7 +310,7 @@ builderdf255b9ad8fe0c0d7907de23a0d2f5c8.definition = {
 
 /**
 * @see \App\Http\Controllers\ShopListController::builder
- * @see app/Http/Controllers/ShopListController.php:36
+ * @see app/Http/Controllers/ShopListController.php:42
  * @route '/builder'
  */
 builderdf255b9ad8fe0c0d7907de23a0d2f5c8.url = (options?: RouteQueryOptions) => {
@@ -319,7 +319,7 @@ builderdf255b9ad8fe0c0d7907de23a0d2f5c8.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\ShopListController::builder
- * @see app/Http/Controllers/ShopListController.php:36
+ * @see app/Http/Controllers/ShopListController.php:42
  * @route '/builder'
  */
 builderdf255b9ad8fe0c0d7907de23a0d2f5c8.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -328,7 +328,7 @@ builderdf255b9ad8fe0c0d7907de23a0d2f5c8.get = (options?: RouteQueryOptions): Rou
 })
 /**
 * @see \App\Http\Controllers\ShopListController::builder
- * @see app/Http/Controllers/ShopListController.php:36
+ * @see app/Http/Controllers/ShopListController.php:42
  * @route '/builder'
  */
 builderdf255b9ad8fe0c0d7907de23a0d2f5c8.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -338,7 +338,7 @@ builderdf255b9ad8fe0c0d7907de23a0d2f5c8.head = (options?: RouteQueryOptions): Ro
 
     /**
 * @see \App\Http\Controllers\ShopListController::builder
- * @see app/Http/Controllers/ShopListController.php:36
+ * @see app/Http/Controllers/ShopListController.php:42
  * @route '/builder'
  */
     const builderdf255b9ad8fe0c0d7907de23a0d2f5c8Form = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -348,7 +348,7 @@ builderdf255b9ad8fe0c0d7907de23a0d2f5c8.head = (options?: RouteQueryOptions): Ro
 
             /**
 * @see \App\Http\Controllers\ShopListController::builder
- * @see app/Http/Controllers/ShopListController.php:36
+ * @see app/Http/Controllers/ShopListController.php:42
  * @route '/builder'
  */
         builderdf255b9ad8fe0c0d7907de23a0d2f5c8Form.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -357,7 +357,7 @@ builderdf255b9ad8fe0c0d7907de23a0d2f5c8.head = (options?: RouteQueryOptions): Ro
         })
             /**
 * @see \App\Http\Controllers\ShopListController::builder
- * @see app/Http/Controllers/ShopListController.php:36
+ * @see app/Http/Controllers/ShopListController.php:42
  * @route '/builder'
  */
         builderdf255b9ad8fe0c0d7907de23a0d2f5c8Form.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -373,7 +373,7 @@ builderdf255b9ad8fe0c0d7907de23a0d2f5c8.head = (options?: RouteQueryOptions): Ro
     builderdf255b9ad8fe0c0d7907de23a0d2f5c8.form = builderdf255b9ad8fe0c0d7907de23a0d2f5c8Form
     /**
 * @see \App\Http\Controllers\ShopListController::builder
- * @see app/Http/Controllers/ShopListController.php:36
+ * @see app/Http/Controllers/ShopListController.php:42
  * @route '/builder/{shop}'
  */
 const builder32465a2b150bf98ecaecf59928b6ee46 = (args: { shop: number | { id: number } } | [shop: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -388,7 +388,7 @@ builder32465a2b150bf98ecaecf59928b6ee46.definition = {
 
 /**
 * @see \App\Http\Controllers\ShopListController::builder
- * @see app/Http/Controllers/ShopListController.php:36
+ * @see app/Http/Controllers/ShopListController.php:42
  * @route '/builder/{shop}'
  */
 builder32465a2b150bf98ecaecf59928b6ee46.url = (args: { shop: number | { id: number } } | [shop: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
@@ -421,7 +421,7 @@ builder32465a2b150bf98ecaecf59928b6ee46.url = (args: { shop: number | { id: numb
 
 /**
 * @see \App\Http\Controllers\ShopListController::builder
- * @see app/Http/Controllers/ShopListController.php:36
+ * @see app/Http/Controllers/ShopListController.php:42
  * @route '/builder/{shop}'
  */
 builder32465a2b150bf98ecaecf59928b6ee46.get = (args: { shop: number | { id: number } } | [shop: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -430,7 +430,7 @@ builder32465a2b150bf98ecaecf59928b6ee46.get = (args: { shop: number | { id: numb
 })
 /**
 * @see \App\Http\Controllers\ShopListController::builder
- * @see app/Http/Controllers/ShopListController.php:36
+ * @see app/Http/Controllers/ShopListController.php:42
  * @route '/builder/{shop}'
  */
 builder32465a2b150bf98ecaecf59928b6ee46.head = (args: { shop: number | { id: number } } | [shop: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -440,7 +440,7 @@ builder32465a2b150bf98ecaecf59928b6ee46.head = (args: { shop: number | { id: num
 
     /**
 * @see \App\Http\Controllers\ShopListController::builder
- * @see app/Http/Controllers/ShopListController.php:36
+ * @see app/Http/Controllers/ShopListController.php:42
  * @route '/builder/{shop}'
  */
     const builder32465a2b150bf98ecaecf59928b6ee46Form = (args: { shop: number | { id: number } } | [shop: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -450,7 +450,7 @@ builder32465a2b150bf98ecaecf59928b6ee46.head = (args: { shop: number | { id: num
 
             /**
 * @see \App\Http\Controllers\ShopListController::builder
- * @see app/Http/Controllers/ShopListController.php:36
+ * @see app/Http/Controllers/ShopListController.php:42
  * @route '/builder/{shop}'
  */
         builder32465a2b150bf98ecaecf59928b6ee46Form.get = (args: { shop: number | { id: number } } | [shop: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -459,7 +459,7 @@ builder32465a2b150bf98ecaecf59928b6ee46.head = (args: { shop: number | { id: num
         })
             /**
 * @see \App\Http\Controllers\ShopListController::builder
- * @see app/Http/Controllers/ShopListController.php:36
+ * @see app/Http/Controllers/ShopListController.php:42
  * @route '/builder/{shop}'
  */
         builder32465a2b150bf98ecaecf59928b6ee46Form.head = (args: { shop: number | { id: number } } | [shop: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -487,7 +487,7 @@ export const builder = {
 
 /**
 * @see \App\Http\Controllers\ShopListController::storeItem
- * @see app/Http/Controllers/ShopListController.php:78
+ * @see app/Http/Controllers/ShopListController.php:85
  * @route '/lists/{shoppingList}/items'
  */
 export const storeItem = (args: { shoppingList: number | { id: number } } | [shoppingList: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -502,7 +502,7 @@ storeItem.definition = {
 
 /**
 * @see \App\Http\Controllers\ShopListController::storeItem
- * @see app/Http/Controllers/ShopListController.php:78
+ * @see app/Http/Controllers/ShopListController.php:85
  * @route '/lists/{shoppingList}/items'
  */
 storeItem.url = (args: { shoppingList: number | { id: number } } | [shoppingList: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
@@ -535,7 +535,7 @@ storeItem.url = (args: { shoppingList: number | { id: number } } | [shoppingList
 
 /**
 * @see \App\Http\Controllers\ShopListController::storeItem
- * @see app/Http/Controllers/ShopListController.php:78
+ * @see app/Http/Controllers/ShopListController.php:85
  * @route '/lists/{shoppingList}/items'
  */
 storeItem.post = (args: { shoppingList: number | { id: number } } | [shoppingList: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -545,7 +545,7 @@ storeItem.post = (args: { shoppingList: number | { id: number } } | [shoppingLis
 
     /**
 * @see \App\Http\Controllers\ShopListController::storeItem
- * @see app/Http/Controllers/ShopListController.php:78
+ * @see app/Http/Controllers/ShopListController.php:85
  * @route '/lists/{shoppingList}/items'
  */
     const storeItemForm = (args: { shoppingList: number | { id: number } } | [shoppingList: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -555,7 +555,7 @@ storeItem.post = (args: { shoppingList: number | { id: number } } | [shoppingLis
 
             /**
 * @see \App\Http\Controllers\ShopListController::storeItem
- * @see app/Http/Controllers/ShopListController.php:78
+ * @see app/Http/Controllers/ShopListController.php:85
  * @route '/lists/{shoppingList}/items'
  */
         storeItemForm.post = (args: { shoppingList: number | { id: number } } | [shoppingList: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -565,8 +565,166 @@ storeItem.post = (args: { shoppingList: number | { id: number } } | [shoppingLis
     
     storeItem.form = storeItemForm
 /**
+* @see \App\Http\Controllers\ShopListController::storeItemsBulk
+ * @see app/Http/Controllers/ShopListController.php:140
+ * @route '/lists/{shoppingList}/items/bulk'
+ */
+export const storeItemsBulk = (args: { shoppingList: number | { id: number } } | [shoppingList: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+    url: storeItemsBulk.url(args, options),
+    method: 'post',
+})
+
+storeItemsBulk.definition = {
+    methods: ["post"],
+    url: '/lists/{shoppingList}/items/bulk',
+} satisfies RouteDefinition<["post"]>
+
+/**
+* @see \App\Http\Controllers\ShopListController::storeItemsBulk
+ * @see app/Http/Controllers/ShopListController.php:140
+ * @route '/lists/{shoppingList}/items/bulk'
+ */
+storeItemsBulk.url = (args: { shoppingList: number | { id: number } } | [shoppingList: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
+    if (typeof args === 'string' || typeof args === 'number') {
+        args = { shoppingList: args }
+    }
+
+            if (typeof args === 'object' && !Array.isArray(args) && 'id' in args) {
+            args = { shoppingList: args.id }
+        }
+    
+    if (Array.isArray(args)) {
+        args = {
+                    shoppingList: args[0],
+                }
+    }
+
+    args = applyUrlDefaults(args)
+
+    const parsedArgs = {
+                        shoppingList: typeof args.shoppingList === 'object'
+                ? args.shoppingList.id
+                : args.shoppingList,
+                }
+
+    return storeItemsBulk.definition.url
+            .replace('{shoppingList}', parsedArgs.shoppingList.toString())
+            .replace(/\/+$/, '') + queryParams(options)
+}
+
+/**
+* @see \App\Http\Controllers\ShopListController::storeItemsBulk
+ * @see app/Http/Controllers/ShopListController.php:140
+ * @route '/lists/{shoppingList}/items/bulk'
+ */
+storeItemsBulk.post = (args: { shoppingList: number | { id: number } } | [shoppingList: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+    url: storeItemsBulk.url(args, options),
+    method: 'post',
+})
+
+    /**
+* @see \App\Http\Controllers\ShopListController::storeItemsBulk
+ * @see app/Http/Controllers/ShopListController.php:140
+ * @route '/lists/{shoppingList}/items/bulk'
+ */
+    const storeItemsBulkForm = (args: { shoppingList: number | { id: number } } | [shoppingList: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+        action: storeItemsBulk.url(args, options),
+        method: 'post',
+    })
+
+            /**
+* @see \App\Http\Controllers\ShopListController::storeItemsBulk
+ * @see app/Http/Controllers/ShopListController.php:140
+ * @route '/lists/{shoppingList}/items/bulk'
+ */
+        storeItemsBulkForm.post = (args: { shoppingList: number | { id: number } } | [shoppingList: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+            action: storeItemsBulk.url(args, options),
+            method: 'post',
+        })
+    
+    storeItemsBulk.form = storeItemsBulkForm
+/**
+* @see \App\Http\Controllers\ShopListController::ocrList
+ * @see app/Http/Controllers/ShopListController.php:121
+ * @route '/lists/{shoppingList}/ocr'
+ */
+export const ocrList = (args: { shoppingList: number | { id: number } } | [shoppingList: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+    url: ocrList.url(args, options),
+    method: 'post',
+})
+
+ocrList.definition = {
+    methods: ["post"],
+    url: '/lists/{shoppingList}/ocr',
+} satisfies RouteDefinition<["post"]>
+
+/**
+* @see \App\Http\Controllers\ShopListController::ocrList
+ * @see app/Http/Controllers/ShopListController.php:121
+ * @route '/lists/{shoppingList}/ocr'
+ */
+ocrList.url = (args: { shoppingList: number | { id: number } } | [shoppingList: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
+    if (typeof args === 'string' || typeof args === 'number') {
+        args = { shoppingList: args }
+    }
+
+            if (typeof args === 'object' && !Array.isArray(args) && 'id' in args) {
+            args = { shoppingList: args.id }
+        }
+    
+    if (Array.isArray(args)) {
+        args = {
+                    shoppingList: args[0],
+                }
+    }
+
+    args = applyUrlDefaults(args)
+
+    const parsedArgs = {
+                        shoppingList: typeof args.shoppingList === 'object'
+                ? args.shoppingList.id
+                : args.shoppingList,
+                }
+
+    return ocrList.definition.url
+            .replace('{shoppingList}', parsedArgs.shoppingList.toString())
+            .replace(/\/+$/, '') + queryParams(options)
+}
+
+/**
+* @see \App\Http\Controllers\ShopListController::ocrList
+ * @see app/Http/Controllers/ShopListController.php:121
+ * @route '/lists/{shoppingList}/ocr'
+ */
+ocrList.post = (args: { shoppingList: number | { id: number } } | [shoppingList: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+    url: ocrList.url(args, options),
+    method: 'post',
+})
+
+    /**
+* @see \App\Http\Controllers\ShopListController::ocrList
+ * @see app/Http/Controllers/ShopListController.php:121
+ * @route '/lists/{shoppingList}/ocr'
+ */
+    const ocrListForm = (args: { shoppingList: number | { id: number } } | [shoppingList: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+        action: ocrList.url(args, options),
+        method: 'post',
+    })
+
+            /**
+* @see \App\Http\Controllers\ShopListController::ocrList
+ * @see app/Http/Controllers/ShopListController.php:121
+ * @route '/lists/{shoppingList}/ocr'
+ */
+        ocrListForm.post = (args: { shoppingList: number | { id: number } } | [shoppingList: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+            action: ocrList.url(args, options),
+            method: 'post',
+        })
+    
+    ocrList.form = ocrListForm
+/**
 * @see \App\Http\Controllers\ShopListController::completeList
- * @see app/Http/Controllers/ShopListController.php:208
+ * @see app/Http/Controllers/ShopListController.php:277
  * @route '/lists/{shoppingList}/complete'
  */
 export const completeList = (args: { shoppingList: number | { id: number } } | [shoppingList: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -581,7 +739,7 @@ completeList.definition = {
 
 /**
 * @see \App\Http\Controllers\ShopListController::completeList
- * @see app/Http/Controllers/ShopListController.php:208
+ * @see app/Http/Controllers/ShopListController.php:277
  * @route '/lists/{shoppingList}/complete'
  */
 completeList.url = (args: { shoppingList: number | { id: number } } | [shoppingList: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
@@ -614,7 +772,7 @@ completeList.url = (args: { shoppingList: number | { id: number } } | [shoppingL
 
 /**
 * @see \App\Http\Controllers\ShopListController::completeList
- * @see app/Http/Controllers/ShopListController.php:208
+ * @see app/Http/Controllers/ShopListController.php:277
  * @route '/lists/{shoppingList}/complete'
  */
 completeList.post = (args: { shoppingList: number | { id: number } } | [shoppingList: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -624,7 +782,7 @@ completeList.post = (args: { shoppingList: number | { id: number } } | [shopping
 
     /**
 * @see \App\Http\Controllers\ShopListController::completeList
- * @see app/Http/Controllers/ShopListController.php:208
+ * @see app/Http/Controllers/ShopListController.php:277
  * @route '/lists/{shoppingList}/complete'
  */
     const completeListForm = (args: { shoppingList: number | { id: number } } | [shoppingList: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -634,7 +792,7 @@ completeList.post = (args: { shoppingList: number | { id: number } } | [shopping
 
             /**
 * @see \App\Http\Controllers\ShopListController::completeList
- * @see app/Http/Controllers/ShopListController.php:208
+ * @see app/Http/Controllers/ShopListController.php:277
  * @route '/lists/{shoppingList}/complete'
  */
         completeListForm.post = (args: { shoppingList: number | { id: number } } | [shoppingList: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -645,7 +803,7 @@ completeList.post = (args: { shoppingList: number | { id: number } } | [shopping
     completeList.form = completeListForm
 /**
 * @see \App\Http\Controllers\ShopListController::toggleItem
- * @see app/Http/Controllers/ShopListController.php:114
+ * @see app/Http/Controllers/ShopListController.php:183
  * @route '/items/{item}/toggle'
  */
 export const toggleItem = (args: { item: number | { id: number } } | [item: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'patch'> => ({
@@ -660,7 +818,7 @@ toggleItem.definition = {
 
 /**
 * @see \App\Http\Controllers\ShopListController::toggleItem
- * @see app/Http/Controllers/ShopListController.php:114
+ * @see app/Http/Controllers/ShopListController.php:183
  * @route '/items/{item}/toggle'
  */
 toggleItem.url = (args: { item: number | { id: number } } | [item: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
@@ -693,7 +851,7 @@ toggleItem.url = (args: { item: number | { id: number } } | [item: number | { id
 
 /**
 * @see \App\Http\Controllers\ShopListController::toggleItem
- * @see app/Http/Controllers/ShopListController.php:114
+ * @see app/Http/Controllers/ShopListController.php:183
  * @route '/items/{item}/toggle'
  */
 toggleItem.patch = (args: { item: number | { id: number } } | [item: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'patch'> => ({
@@ -703,7 +861,7 @@ toggleItem.patch = (args: { item: number | { id: number } } | [item: number | { 
 
     /**
 * @see \App\Http\Controllers\ShopListController::toggleItem
- * @see app/Http/Controllers/ShopListController.php:114
+ * @see app/Http/Controllers/ShopListController.php:183
  * @route '/items/{item}/toggle'
  */
     const toggleItemForm = (args: { item: number | { id: number } } | [item: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -718,7 +876,7 @@ toggleItem.patch = (args: { item: number | { id: number } } | [item: number | { 
 
             /**
 * @see \App\Http\Controllers\ShopListController::toggleItem
- * @see app/Http/Controllers/ShopListController.php:114
+ * @see app/Http/Controllers/ShopListController.php:183
  * @route '/items/{item}/toggle'
  */
         toggleItemForm.patch = (args: { item: number | { id: number } } | [item: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -734,7 +892,7 @@ toggleItem.patch = (args: { item: number | { id: number } } | [item: number | { 
     toggleItem.form = toggleItemForm
 /**
 * @see \App\Http\Controllers\ShopListController::updateItem
- * @see app/Http/Controllers/ShopListController.php:147
+ * @see app/Http/Controllers/ShopListController.php:216
  * @route '/items/{item}'
  */
 export const updateItem = (args: { item: number | { id: number } } | [item: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'patch'> => ({
@@ -749,7 +907,7 @@ updateItem.definition = {
 
 /**
 * @see \App\Http\Controllers\ShopListController::updateItem
- * @see app/Http/Controllers/ShopListController.php:147
+ * @see app/Http/Controllers/ShopListController.php:216
  * @route '/items/{item}'
  */
 updateItem.url = (args: { item: number | { id: number } } | [item: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
@@ -782,7 +940,7 @@ updateItem.url = (args: { item: number | { id: number } } | [item: number | { id
 
 /**
 * @see \App\Http\Controllers\ShopListController::updateItem
- * @see app/Http/Controllers/ShopListController.php:147
+ * @see app/Http/Controllers/ShopListController.php:216
  * @route '/items/{item}'
  */
 updateItem.patch = (args: { item: number | { id: number } } | [item: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'patch'> => ({
@@ -792,7 +950,7 @@ updateItem.patch = (args: { item: number | { id: number } } | [item: number | { 
 
     /**
 * @see \App\Http\Controllers\ShopListController::updateItem
- * @see app/Http/Controllers/ShopListController.php:147
+ * @see app/Http/Controllers/ShopListController.php:216
  * @route '/items/{item}'
  */
     const updateItemForm = (args: { item: number | { id: number } } | [item: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -807,7 +965,7 @@ updateItem.patch = (args: { item: number | { id: number } } | [item: number | { 
 
             /**
 * @see \App\Http\Controllers\ShopListController::updateItem
- * @see app/Http/Controllers/ShopListController.php:147
+ * @see app/Http/Controllers/ShopListController.php:216
  * @route '/items/{item}'
  */
         updateItemForm.patch = (args: { item: number | { id: number } } | [item: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -823,7 +981,7 @@ updateItem.patch = (args: { item: number | { id: number } } | [item: number | { 
     updateItem.form = updateItemForm
 /**
 * @see \App\Http\Controllers\ShopListController::destroyItem
- * @see app/Http/Controllers/ShopListController.php:195
+ * @see app/Http/Controllers/ShopListController.php:264
  * @route '/items/{item}'
  */
 export const destroyItem = (args: { item: number | { id: number } } | [item: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
@@ -838,7 +996,7 @@ destroyItem.definition = {
 
 /**
 * @see \App\Http\Controllers\ShopListController::destroyItem
- * @see app/Http/Controllers/ShopListController.php:195
+ * @see app/Http/Controllers/ShopListController.php:264
  * @route '/items/{item}'
  */
 destroyItem.url = (args: { item: number | { id: number } } | [item: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
@@ -871,7 +1029,7 @@ destroyItem.url = (args: { item: number | { id: number } } | [item: number | { i
 
 /**
 * @see \App\Http\Controllers\ShopListController::destroyItem
- * @see app/Http/Controllers/ShopListController.php:195
+ * @see app/Http/Controllers/ShopListController.php:264
  * @route '/items/{item}'
  */
 destroyItem.delete = (args: { item: number | { id: number } } | [item: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
@@ -881,7 +1039,7 @@ destroyItem.delete = (args: { item: number | { id: number } } | [item: number | 
 
     /**
 * @see \App\Http\Controllers\ShopListController::destroyItem
- * @see app/Http/Controllers/ShopListController.php:195
+ * @see app/Http/Controllers/ShopListController.php:264
  * @route '/items/{item}'
  */
     const destroyItemForm = (args: { item: number | { id: number } } | [item: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -896,7 +1054,7 @@ destroyItem.delete = (args: { item: number | { id: number } } | [item: number | 
 
             /**
 * @see \App\Http\Controllers\ShopListController::destroyItem
- * @see app/Http/Controllers/ShopListController.php:195
+ * @see app/Http/Controllers/ShopListController.php:264
  * @route '/items/{item}'
  */
         destroyItemForm.delete = (args: { item: number | { id: number } } | [item: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -910,6 +1068,6 @@ destroyItem.delete = (args: { item: number | { id: number } } | [item: number | 
         })
     
     destroyItem.form = destroyItemForm
-const ShopListController = { index, poll, builder, storeItem, completeList, toggleItem, updateItem, destroyItem }
+const ShopListController = { index, poll, builder, storeItem, storeItemsBulk, ocrList, completeList, toggleItem, updateItem, destroyItem }
 
 export default ShopListController
